@@ -53,4 +53,10 @@ h1 {
   #login-options {
     /*flex-direction: column;*/
   }
+
+  h1 {
+    margin-top: 120px;
+    text-align: center;
+    padding-left: 0;
+  }
 }
