@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { NgModule, isDevMode } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 
@@ -33,6 +33,7 @@ import {PasswordResetComponent} from "./components/password-reset/password-reset
 import {
   PasswordResetConfirmationComponent
 } from "./components/password-reset-confirmation/password-reset-confirmation.component";
+import { ServiceWorkerModule } from '@angular/service-worker';
 
 
 @NgModule({
@@ -71,7 +72,13 @@ import {
     CardModule,
     DividerModule,
     AccordionModule,
-    TableModule
+    TableModule,
+    ServiceWorkerModule.register('ngsw-worker.js', {
+      enabled: !isDevMode(),
+      // Register the ServiceWorker as soon as the application is stable
+      // or after 30 seconds (whichever comes first).
+      registrationStrategy: 'registerWhenStable:30000'
+    })
   ],
   providers: [],
   bootstrap: [AppComponent]
