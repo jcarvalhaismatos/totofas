@@ -1,0 +1,95 @@
+{
+  "configVersion": 1,
+  "timestamp": 1690573392235,
+  "index": "/totofas/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/totofas/favicon.ico",
+        "/totofas/index.html",
+        "/totofas/main.42d5150c19593466.js",
+        "/totofas/manifest.webmanifest",
+        "/totofas/polyfills.008a4abf0a45bac7.js",
+        "/totofas/primeng-theme.f212cb5e978a4cd2.css",
+        "/totofas/runtime.8261010f8609d067.js",
+        "/totofas/styles.43dcb93cb6dc57bd.css"
+      ],
+      "patterns": []
+    },
+    {
+      "name": "assets",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/totofas/assets/icons/icon-128x128.png",
+        "/totofas/assets/icons/icon-144x144.png",
+        "/totofas/assets/icons/icon-152x152.png",
+        "/totofas/assets/icons/icon-192x192.png",
+        "/totofas/assets/icons/icon-384x384.png",
+        "/totofas/assets/icons/icon-512x512.png",
+        "/totofas/assets/icons/icon-72x72.png",
+        "/totofas/assets/icons/icon-96x96.png",
+        "/totofas/color.dae87a04d07ca92b.png",
+        "/totofas/hue.8b1818380241e6ac.png",
+        "/totofas/primeicons.0112589c5695a9ed.ttf",
+        "/totofas/primeicons.943ab24c43224d29.svg",
+        "/totofas/primeicons.ba3f916dfb64be8c.woff2",
+        "/totofas/primeicons.f8b9e8a4e401b603.woff"
+      ],
+      "patterns": []
+    }
+  ],
+  "dataGroups": [],
+  "hashTable": {
+    "/totofas/assets/icons/icon-128x128.png": "3f4f5e70a146b74b8524af5c745869ef4ab64dc7",
+    "/totofas/assets/icons/icon-144x144.png": "0cd46cc40f2cc13629b7c0047b3a716a863cb097",
+    "/totofas/assets/icons/icon-152x152.png": "2901e540f23d27fc1472a6611a25622fbe29977e",
+    "/totofas/assets/icons/icon-192x192.png": "b4a3c337933c72da46afa4b1e0669ead72f21ef8",
+    "/totofas/assets/icons/icon-384x384.png": "fed07457334ba3d488ae774e6508967f87fe871e",
+    "/totofas/assets/icons/icon-512x512.png": "84b45a9cfe61e1a9d09e205d34e5be40e2979dbb",
+    "/totofas/assets/icons/icon-72x72.png": "807d4ff58841641382bccfd8e6aa2d7ec83ce6d6",
+    "/totofas/assets/icons/icon-96x96.png": "2b5dbe7b04052e6e60fc229b05b810abaea5f19f",
+    "/totofas/color.dae87a04d07ca92b.png": "ff4c4bcb2207891b292f544edb4da9d2df5d45cf",
+    "/totofas/favicon.ico": "d60995ff5bfd05198fd07b8c1dff15411b92c343",
+    "/totofas/hue.8b1818380241e6ac.png": "f81ae627637a684614aa726e206c73ce099a01fd",
+    "/totofas/index.html": "afc97c581dbe8114deaf0d3a15fdb5bc63ac9c9d",
+    "/totofas/main.42d5150c19593466.js": "bdc08bdd491a290dc41eaf7a8cb04354e7f08aa0",
+    "/totofas/manifest.webmanifest": "d6d0c8962461099fcefa625446455e243ab121a1",
+    "/totofas/polyfills.008a4abf0a45bac7.js": "c57dbdfc1715eb7eb125a38a4959d1c345ab350a",
+    "/totofas/primeicons.0112589c5695a9ed.ttf": "ceeb46d594fde5cc507cdf8b70e38e78fe47653c",
+    "/totofas/primeicons.943ab24c43224d29.svg": "d3332a45242b8f6edbf3f3c7176a280e7edcd961",
+    "/totofas/primeicons.ba3f916dfb64be8c.woff2": "55a4b2a5f02e362405d8d874903af0b5f6a6c15d",
+    "/totofas/primeicons.f8b9e8a4e401b603.woff": "b1648b50be13350fde8b5d9a6fe78354ddcc43e4",
+    "/totofas/primeng-theme.f212cb5e978a4cd2.css": "8d13f23ea6a75c2bcd7f3c4e08e02d2f02a8e4ee",
+    "/totofas/runtime.8261010f8609d067.js": "17a2e8f6489db49e122c87bba5933c46858f78b3",
+    "/totofas/styles.43dcb93cb6dc57bd.css": "1d9c1a194762d4f4495387f9d4c0467bca9aaa3f"
+  },
+  "navigationUrls": [
+    {
+      "positive": true,
+      "regex": "^\\/.*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*\\.[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*\\/.*$"
+    }
+  ],
+  "navigationRequestStrategy": "performance"
+}
