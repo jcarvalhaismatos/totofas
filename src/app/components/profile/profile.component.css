@@ -1,0 +1,68 @@
+label {
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+.profile-form {
+  /*    make it big*/
+  width: 700px;
+  /*margin: 0 auto;*/
+  padding: 4rem 5rem 2rem;
+  background: #fff;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  box-shadow: 0 0 10px #999;
+  margin: 2rem auto;
+
+}
+
+
+/*.form-group {*/
+/*  display: block;*/
+/*  width: 85%;*/
+/*  margin-bottom: 10px;*/
+/*  margin-left: auto;*/
+/*  margin-right: auto;*/
+/*}*/
+
+p {
+  margin-bottom: 1rem;
+}
+
+h1 {
+  text-align: center;
+}
+
+#login-options {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+button {
+  margin: 1rem auto;
+}
+
+.error-message {
+  color: red;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.success-message {
+  color: green;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 576px) {
+  .profile-form {
+    width: 96vw;
+    /*padding: 1rem;*/
+  }
+
+  h1 {
+    margin-top: 120px;
+  }
+
+}

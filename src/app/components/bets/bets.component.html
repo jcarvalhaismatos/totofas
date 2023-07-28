@@ -1,0 +1,62 @@
+<h2>Tabela de liderança dos últimos  {{cards.length}} jogos</h2>
+<div class="container">
+
+  <p-table  sortField="penalty" [sortOrder]="1" [value]="leaderboard" [scrollable]="true" class="p-datatable-sm" styleClass="p-datatable-striped" scrollWidth="1000px" scrollHeight="400px">
+    <ng-template pTemplate="header">
+      <tr>
+        <th class="text-center" pSortableColumn="userName" style="width:20%">Nome<p-sortIcon field="userName"></p-sortIcon></th>
+<!--        <th class="text-center" pSortableColumn="scoreTotal" style="width:20%">Pontuação<p-sortIcon field="scoreTotal"></p-sortIcon></th>-->
+<!--        <th class="text-center" pSortableColumn="super14Count" style="width:20%">Super 14<p-sortIcon field="super14Count"></p-sortIcon></th>-->
+<!--        <th class="text-center" pSortableColumn="gameCount" style="width:20%">Jogos feitos<p-sortIcon field="gameCount"></p-sortIcon></th>-->
+        <th class="text-center" pSortableColumn="penalty" style="width:20%">Multa<p-sortIcon field="penalty"></p-sortIcon></th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-score>
+      <tr [class]="{'p-highlight' : score.userId === getUserId()}">
+        <td [class]="{'fw-bold' : score.userId === getUserId(), 'text-center': true}">{{score.userName}}</td>
+        <td class="text-center">{{score.penalty | currency: "EUR": "" }}</td>
+<!--        <td class="text-center">{{score.scoreTotal}}</td>-->
+<!--        <td class="text-center">{{score.super14Count}}</td>-->
+<!--        <td class="text-center">{{score.gameCount}}</td>-->
+
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-divider></p-divider>
+
+
+<div *ngFor="let card of cards, let last = last">
+  <h3 class="px-6">Cartão da semana de {{card.start_date | date : "dd/MM/yyyy"}}</h3>
+  <app-card [editable]="false" [card]="card"></app-card>
+
+  <div class="container">
+  <p-accordion class="weekly-table">
+    <p-accordionTab header="Resultados globais">
+      <p-table sortField="best_score" [sortOrder]="-1" [value]="getCardScores(card.id)" [scrollable]="true" styleClass="p-datatable-striped" class="p-datatable-sm">
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="text-center" pSortableColumn="user_name" style="width:20%">Nome<p-sortIcon field="user_name"></p-sortIcon></th>
+            <th class="text-center" pSortableColumn="best_score" style="width:20%">Pontuação<p-sortIcon field="best_score"></p-sortIcon></th>
+            <th class="text-center" pSortableColumn="guessed_super" style="width:20%">Super 14<p-sortIcon field="guessed_super"></p-sortIcon></th>
+            <th class="text-center" pSortableColumn="penalty" style="width:20%">Multa<p-sortIcon field="penalty"></p-sortIcon></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-score>
+          <tr [class]="{'p-highlight' : score.user_id === getUserId()}">
+            <td [class]="{'fw-bold' : score.user_id === getUserId(), 'text-center': true}">{{score.user_name}}</td>
+            <td class="text-center">{{score.placed_bet ? score.best_score : '-'}}</td>
+            <td class="text-center"><i *ngIf="score.placed_bet" class="{{score.guessed_super ? 'pi pi-check' : 'pi pi-times'}}"></i>{{!score.placed_bet ? '-' : ''}}</td>
+            <td class="text-center">{{score.penalty | currency: "EUR": ""}}</td>
+
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-accordionTab>
+  </p-accordion>
+  </div>
+  <p-divider *ngIf="!last"></p-divider>
+</div>
+
+```

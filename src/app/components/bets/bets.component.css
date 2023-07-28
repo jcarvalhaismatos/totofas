@@ -1,0 +1,40 @@
+h3, h2 {
+  padding-left: 3rem;
+  padding-bottom: 2rem;
+}
+
+.p-accordion {
+  max-width: 50%;
+}
+
+@media (max-width: 576px) {
+  .p-accordion {
+    max-width: 100%;
+  }
+
+  h1,h2 {
+    margin-top: 120px;
+    text-align: center;
+    padding-left: 0;
+  }
+
+  h3 {
+    text-align: center;
+    padding-left: 0;
+    margin-top: 40px;
+  }
+
+/*  make table less wide*/
+
+  table {
+    width: 100%;
+  }
+
+  tr {
+    /*display: flex;*/
+    /*flex-direction: column;*/
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 1rem;
+  }
+
+}

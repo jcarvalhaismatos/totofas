@@ -1,0 +1,25 @@
+<h1>Criar conta</h1>
+
+<form [formGroup]="registerForm" class="register-form container" (submit)="onSubmit()"  method="post">
+  <div class="form-group">
+    <label for="name">Nome</label>
+    <input formControlName="name" type="text" class="form-control" id="name"   required>
+  </div>
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input formControlName="email" type="email" class="form-control" id="email" required>
+  </div>
+  <div class="form-group">
+    <label for="password">Password</label>
+    <input required formControlName="password" type="password" class="form-control" id="password">
+  </div>
+  <div class="form-group">
+    <label for="confirmPassword">Confirmar password</label>
+    <input required formControlName="confirmPassword" type="password" class="form-control" id="confirmPassword">
+  </div>
+  <div class="text-center">
+    <button type="submit">Registar</button>
+  </div>
+  <div *ngIf="errorMessage" class="error-message"><strong>{{ errorMessage }}</strong></div>
+  <div *ngIf="successMessage" class="success-message"><strong>{{ successMessage }}</strong></div>
+</form>

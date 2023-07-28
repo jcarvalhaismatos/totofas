@@ -1,0 +1,124 @@
+<p-toast></p-toast>
+<p-confirmPopup></p-confirmPopup>
+
+<div #cardContainer class="container matches-card">
+  <!--  <h3>Partidas</h3>-->
+  <div class=" row">
+    <div class="heading col-md-4">
+      <h3>Partidas</h3>
+    </div>
+    <div class="bet-headings">
+      <div class="col-md-2 right-cols first-bet-heading">
+        <h3>Aposta 1</h3>
+      </div>
+      <div class="col-md-2 right-cols second-bet-heading">
+        <h3>Aposta 2</h3>
+      </div>
+    </div>
+    <form [formGroup]="betForm">
+      <ol>
+        <li *ngFor="let match of card.matches!.slice(0, card.matches!.length - 1); let i = index;" value="{{match.number}}">
+          <div class="row align-items-center">
+            <div class="match-descriptor-row  col-md-4">
+        <span class="match-descriptor"
+              pTooltip="{{'Jogo n.º ' + match.number + '\n' + match.first_team!.name + ' - ' + match.second_team!.name + '\n' + match.competition }}"
+              [tooltipOptions]="tooltipOptions">
+          <p class="numeration">{{match.number! < 10 ? '&nbsp;&nbsp;' + match.number! : match.number}}. </p><strong>{{ match.first_team!.name }}</strong> VS. <strong>{{ match.second_team!.name }}</strong>
+        </span>
+            </div>
+
+            <div class="bets">
+              <div id="{{'first-bet-match-' + match.number}}" formArrayName="firstBet" class="first-bet col-md-2 right-cols">
+                <p-radioButton class="home-option" required class="px-1" styleClass="home-radio-button" value="HOME"
+                               [formControl]="$any(firstBet).controls.at(i)" name="{{'first' + i}}">
+                </p-radioButton>
+
+                <p-radioButton class="draw-option" required class="px-1" styleClass="draw-radio-button" value="DRAW"
+                               [formControl]="$any(firstBet).controls.at(i)" name="{{'first' + i}}">
+                </p-radioButton>
+
+                <p-radioButton class="away-option" required class="px-1" styleClass="away-radio-button" value="AWAY"
+                               [formControl]="$any(firstBet).controls.at(i)" name="{{'first' + i}}">
+                </p-radioButton>
+              </div>
+              <div id="{{'second-bet-match-' + match.number}}" formArrayName="secondBet" class="second-bet col-md-2 right-cols">
+                <p-radioButton required class="px-1" styleClass="home-radio-button" value="HOME"
+                               [formControl]="$any(secondBet).controls.at(i)" name="{{'second' + i}}">
+                </p-radioButton>
+
+                <p-radioButton required class="px-1" styleClass="draw-radio-button" value="DRAW"
+                               [formControl]="$any(secondBet).controls.at(i)" name="{{'second' + i}}">
+                </p-radioButton>
+
+                <p-radioButton required class="px-1" styleClass="away-radio-button" value="AWAY"
+                               [formControl]="$any(secondBet).controls.at(i)" name="{{'second' + i}}">
+                </p-radioButton>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <div class="super-14 pt-3">
+
+          <h5 class="col-md-3 me-lg-5 super-14-h">
+            SUPER 14
+          </h5>
+
+          <div class="match-descriptor col-3 super-14-content"
+                pTooltip="{{'SUPER 14! ' + '\n' + lastMatch.first_team!.name + ' - ' + lastMatch.second_team!.name + '\n' + lastMatch.competition }}"
+                [tooltipOptions]="tooltipOptions">
+             <strong class="px-2 super-14-team-1">{{ lastMatch.first_team!.name }}</strong>
+
+            <div id="{{'first-bet-match-' + lastMatch.number}}" formArrayName="firstBet" class="col-2 right-cols align-text-bottom super-14-bets">
+              <p-radioButton class="home-option" required class="px-1" styleClass="home-radio-button" value="HOME"
+                             [formControl]="$any(firstBet).controls.at(lastMatch.number! -  1)" name="{{'first' + lastMatch.number}}">
+              </p-radioButton>
+
+              <p-radioButton class="draw-option" required class="px-1" styleClass="draw-radio-button" value="DRAW"
+                             [formControl]="$any(firstBet).controls.at(lastMatch.number! - 1)" name="{{'first' + lastMatch.number}}">
+              </p-radioButton>
+
+              <p-radioButton class="away-option" required class="px-1" styleClass="away-radio-button" value="AWAY"
+                             [formControl]="$any(firstBet).controls.at(lastMatch.number! - 1)" name="{{'first' + lastMatch.number}}">
+              </p-radioButton>
+
+            </div>
+            <strong class="px-2 super-14-team-2">{{ lastMatch.second_team!.name }}</strong>
+           </div>
+
+        </div>
+      </ol>
+      <div *ngIf="submittable">
+        <span>
+          <button [disabled]="!betForm.valid" [class]="{'button-disabled': !betForm.valid}" role="button"
+                  (click)="bet($event)">Apostar</button>
+        </span>
+      </div>
+      <!--      TODO check permissions-->
+
+    </form>
+
+    <ul header="Resultados" class="score-card" *ngIf="card.results_available && card.placed_bet">
+      <div class="col-md-4">
+        <h4>Resultados da aposta</h4>
+      </div>
+<!--      col-md-4, col-md-2, col-md-2 with Resultados, first_score, second_score-->
+      <li class="score col-md-2">
+        <h6 class="d-inline">Aposta 1: </h6><p class="d-inline">{{card.scores.first_score}}</p>
+      </li>
+      <li class="score col-md-2">
+        <h6 class="d-inline">Aposta 2: </h6><p class="d-inline">{{card.scores.second_score}}</p>
+      </li>
+      <li class="score col-md-2">
+        <h6 class="d-inline">Super 14: </h6><p class="d-inline">{{card.scores.guessed_super ? 'Acertou' : 'Errou'}}</p>
+      </li>
+    </ul>
+
+
+<!--    <div>-->
+<!--      <button (click)="fillBets()">PREENCHER</button>-->
+<!--    </div>-->
+  </div>
+
+
+</div>

@@ -1,0 +1,51 @@
+<h2>Cartão da semana de {{card.start_date | date: 'dd/MM/yyyy'}}</h2>
+<p-toast></p-toast>
+<p-confirmPopup></p-confirmPopup>
+<div class="container matches-card">
+  <!--  <h3>Partidas</h3>-->
+  <div class="row">
+    <div class="col-md-3">
+      <h4>Partidas</h4>
+    </div>
+    <div class="col-2 right-cols">
+      <h4>Resultados</h4>
+    </div>
+    <form [formGroup]="resultsForm">
+      <ol>
+        <li *ngFor="let match of card.matches; let i = index;" value="{{match.number}}">
+          <div class="row align-items-center">
+            <div class="col-md-3">
+        <span class="match-descriptor"
+              pTooltip="{{'Jogo n.º ' + match.number + '\n' + match.first_team!.name + ' - ' + match.second_team!.name + '\n' + match.competition }}"
+              [tooltipOptions]="tooltipOptions">
+          <strong>{{ match.first_team!.name }}</strong> VS. <strong>{{ match.second_team!.name }}</strong>
+        </span>
+            </div>
+
+            <div id="{{'first-bet-match-' + match.number}}"class="col-2 right-cols">
+              <p-radioButton class="home-option" required class="px-1" styleClass="home-radio-button" value="HOME"
+                             [formControl]="$any(resultsArray).controls.at(i)" name="{{'results-' + i}}">
+              </p-radioButton>
+
+              <p-radioButton class="draw-option" required class="px-1" styleClass="draw-radio-button" value="DRAW"
+                             [formControl]="$any(resultsArray).controls.at(i)" name="{{'results-' + i}}">
+              </p-radioButton>
+
+              <p-radioButton class="away-option" required class="px-1" styleClass="away-radio-button" value="AWAY"
+                             [formControl]="$any(resultsArray).controls.at(i)" name="{{'results-' + i}}">
+              </p-radioButton>
+            </div>
+          </div>
+        </li>
+      </ol>
+      <div>
+        <span>
+          <button [disabled]="!resultsForm.valid" [class]="{'button-disabled': !resultsForm.valid}" role="button"
+                  (click)="submit($event)">Submeter</button>
+        </span>
+      </div>
+    </form>
+  </div>
+
+
+</div>

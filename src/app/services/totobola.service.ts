@@ -1,0 +1,71 @@
+import { Injectable } from '@angular/core';
+import {HttpClient} from "@angular/common/http";
+import {Card} from "../models/card.model";
+
+const backendbaseURL = 'http://127.0.0.1:8090/api';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class TotobolaService {
+
+  constructor(private http: HttpClient) { }
+
+  getCurrentCard() {
+    return this.http.get<Card>(`${backendbaseURL}/cards/newest`, {
+      headers: {
+        'Authorization': 'Token ' + localStorage.getItem('token')
+      },
+      withCredentials: true
+    });
+  }
+
+  getCard(cardId: number) {
+    return this.http.get<Card>(`${backendbaseURL}/cards/${cardId}`, {
+      headers: {
+        'Authorization': 'Token ' + localStorage.getItem('token')
+      },
+      withCredentials: true
+    });
+  }
+
+  getPastCards() {
+    return this.http.get<Card[]>(`${backendbaseURL}/cards/past`, {
+      headers: {
+        'Authorization': 'Token ' + localStorage.getItem('token')
+      },
+      withCredentials: true
+    });
+  }
+
+  placeBet(cardId: number, formData: FormData) {
+    return this.http.post(`${backendbaseURL}/cards/${cardId}/bets`, formData, {
+      headers: {
+        'Authorization': 'Token ' + localStorage.getItem('token')
+      },
+      withCredentials: true
+    }
+    );
+  }
+
+
+  setResults(cardId: number, formData: FormData) {
+    return this.http.post(`${backendbaseURL}/cards/${cardId}/results`, formData, {
+      headers: {
+        'Authorization': 'Token ' + localStorage.getItem('token')
+      },
+      withCredentials: true
+    }
+    );
+  }
+
+
+  getScores() {
+    return this.http.get<any[]>(`${backendbaseURL}/cards/scores`, {
+      headers: {
+        'Authorization': 'Token ' + localStorage.getItem('token')
+      },
+      withCredentials: true
+    });
+  }
+}

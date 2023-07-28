@@ -1,0 +1,15 @@
+<h1>Login</h1>
+
+
+<form [formGroup]="loginForm" class="login-form" (submit)="onLogin()">
+  <input formControlName="username" class="login-control" pInputText type="email" placeholder="Email" required>
+  <input formControlName="password" class="login-control" pInputText type="password" placeholder="Password" required>
+  <a class="login-control" routerLink="/password-reset">Recuperar password</a>
+  <div id="login-options">
+    <button type="button" class="transparent-button" (click)="onRegister()"> Criar Conta</button>
+    <button type="submit" class="login-button"> Login</button>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message"><strong>{{ errorMessage }}</strong></div>
+
+</form>

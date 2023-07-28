@@ -1,0 +1,152 @@
+@import "primeicons/primeicons.css";
+
+
+/* You can add global styles to this file, and also import other style files */
+button {
+  color: #fff;
+  /*background-color: #aed581;*/
+  background-color: #009e73;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+button:hover {
+  /*background-color: #8bc34a;*/
+  background-color: #007a5e;
+}
+
+.transparent-button {
+  background-color: transparent;
+  color: #2a2323;
+  /*border: 1px solid #009e73;*/
+/*  remove outline*/
+  outline: none;
+}
+
+.transparent-button:hover {
+  background-color: transparent;
+  color: #424242;
+}
+
+.p-tooltip-custom .p-tooltip-text {
+  max-width: 200% !important;
+  background-color: #ffffff !important;
+  color: #2a2323 !important;
+}
+
+.p-tooltip-custom .p-tooltip-arrow {
+  display: none !important;
+}
+
+.p-tooltip-custom{
+  border: 1px solid #2a2323 !important;
+  border-radius: 0.5rem !important;
+  max-width: 20rem;
+}
+
+
+.p-radiobutton-box {
+  border: 1px solid #424242 !important;
+/*  put an X inside*/
+}
+
+.p-radiobutton-checked .p-radiobutton-box.p-highlight:after {
+  content: '';
+}
+
+.p-radiobutton.p-radiobutton-checked .p-radiobutton-box.p-highlight{
+  background: #007a5e;
+}
+
+.p-component.p-radiobutton.p-radiobutton-checked .p-radiobutton-box.p-highlight:hover{
+  background: #00a07b !important;
+}
+
+/*.result::after {*/
+/*  position: absolute;*/
+/*  content: '';*/
+/*  display: block;*/
+/*  width: 0.5rem;*/
+/*  height: 0.5rem;*/
+/*  background: #ff0000;*/
+/*  border-radius: 100%;*/
+/*  margin: 0.5rem 0.45rem 0;*/
+/*}*/
+
+/*.p-radiobutton-checked.not-result::after {*/
+/*  content: '';*/
+/*  display: none;*/
+/*}*/
+
+
+
+.p-radiobutton.p-radiobutton-checked.result div.p-radiobutton-box.p-disabled{
+  background: rgb(0, 204, 41) !important;
+}
+.p-radiobutton.p-radiobutton-checked.not-result div.p-radiobutton-box.p-disabled{
+  background: #de1515;
+}
+
+
+
+.draw-radio-button .p-radiobutton-box::after {
+  content: "X";
+  color: #565656;
+  /*font-weight: bold;*/
+  font-size: 1rem;
+  position: absolute;
+  /*top: -0.25rem;*/
+  /*left: 0.2rem;*/
+}
+.away-radio-button .p-radiobutton-box::after {
+  content: "2";
+  color:  #565656;
+  /*font-weight: bold;*/
+  font-size: 1rem;
+  position: absolute;
+  /*top: -0.25rem;*/
+  /*left: 0.2rem;*/
+}
+.home-radio-button .p-radiobutton-box::after {
+  content: "1";
+  color:  #565656;
+  /*font-weight: bold;*/
+  font-size: 1rem;
+  position: absolute;
+  /*top: 0.2rem;*/
+  /*left: 0.2rem;*/
+}
+
+.right-cols {
+  text-align: center;
+}
+
+/*.result {*/
+/*  !*  red border circle*!*/
+/*  border: 2px solid #ff0000;*/
+/*  border-radius: 100%;*/
+/*  !*width: 1.5rem;*!*/
+/*  !*height: 1.5rem;*!*/
+/*}*/
+
+
+
+.p-accordion {
+  max-width: 800px;
+  /*!*padding-left: 7rem;*!*/
+}
+
+
+
+@media (max-width: 576px) {
+  .first-element {
+    margin-top: 120px;
+  }
+
+  .weekly-table .p-accordion .p-accordion-content {
+    padding: 0;
+  }
+}
+

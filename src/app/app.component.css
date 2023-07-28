@@ -1,0 +1,74 @@
+.banner {
+  /*background-color: #aed581;*/
+  background-color: #009e73;
+  padding-top: 2rem;
+  padding-right: 2rem;
+  padding-left: 2rem;
+  padding-bottom: 1.2rem;
+  margin-bottom: 2rem;
+  text-align: right;
+}
+
+h1 {
+  float: left;
+  margin-left: 1rem;
+  /*margin-right: auto;*/
+  margin-right: 2rem;
+  color: #fff;
+  display: inline-block;
+  text-decoration: none;
+}
+
+a {
+  color: #fff;
+  text-decoration: none;
+}
+
+h2 {
+  /*text-align: center;*/
+}
+
+/*@media (max-width: 576px) {*/
+/*  .banner {*/
+/*    padding: 1rem;*/
+/*  }*/
+/*}*/
+
+
+/*make it responsive*/
+
+@media (max-width: 576px) {
+  .banner {
+    padding: 1rem;
+    width: 100vw;
+  }
+  /*limit the viewport to the width of the phone
+  */
+
+  h1 {
+    float: left;
+    /*margin: 0;*/
+    text-align: center;
+  }
+
+/*  the anchors in the banner should all fit on the same line, one line below the h1*/
+  #banner-buttons {
+    display: flex;
+    justify-content: end;
+    /*margin-top: 1rem;*/
+  }
+
+/*  make the banner fixed at the top*/
+
+  .banner{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+  /*  make it a little transparent*/
+    opacity: 0.9;
+  }
+
+
+}

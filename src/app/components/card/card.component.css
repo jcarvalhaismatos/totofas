@@ -1,0 +1,169 @@
+strong {
+    color: #007a5e;
+}
+
+/*.matches-card {*/
+/*    display: flex;*/
+/*    align-items: center;*/
+/*}*/
+
+.match-descriptor {
+  font-size: large;
+}
+
+button.button-disabled {
+/*  greyed out*/
+  background-color: #e0e0e0;
+  color: #9e9e9e;
+  /*cursor: not-allowed;*/
+}
+
+/*.score {*/
+/*  width: fit-content;*/
+/*}*/
+
+.bets {
+  display: contents;
+}
+
+.bet-headings {
+  display: contents;
+}
+
+ol {
+  list-style:none;
+}
+
+.numeration {
+  display: inline;
+}
+
+.super-14-h {
+  display: inline;
+}
+.super-14-content {
+  display: inline;
+}
+
+.super-14-bets {
+  display: inline;
+}
+
+
+
+/*make it responsive and center titles*/
+
+@media (max-width: 576px) {
+  /*.banner {*/
+  /*  padding: 1rem;*/
+  /*  width: 100vw;*/
+  /*}*/
+
+
+  h1 {
+    text-align: center;
+  }
+
+ .heading {
+    text-align: center;
+  }
+
+
+  .bets {
+    display: flex;
+    justify-content: center;
+    padding-left: 0;
+    padding-bottom: 0.8em;
+    padding-top: 0.5em;
+  }
+
+  .first-bet {
+    margin-right: 1rem;
+  }
+
+  .second-bet {
+    margin-left: 1rem;
+  }
+
+  .bet-headings {
+    display: flex;
+    justify-content: center;
+  }
+
+  .first-bet-heading {
+    margin-right: 1rem;
+  }
+
+  .second-bet-heading {
+    margin-left: 1rem;
+  }
+  ol {
+    padding: 0;
+    list-style:none;
+    /*list-style-position: inside;*/
+    /*margin-left: 10px;*/
+  }
+
+  li {
+    position: relative;
+    padding-left: 1em;
+  }
+
+  /*li::marker {*/
+  /*  position: absolute;*/
+  /*  display: block;*/
+  /*  right: +300px;*/
+  /*  height: 100%;*/
+  /*  margin-left: 99px;*/
+  /*  width: 300px;*/
+  /*}*/
+
+  .match-descriptor-row {
+    padding-top: 1rem;
+    /*margin-left: 1rem;*/
+    padding-left: 1rem;
+  }
+
+  .score-card {
+    text-align: center;
+  }
+
+  .score-card li {
+    text-align: left;
+    margin-left: 6rem;
+  }
+
+  ul {
+    list-style-position: inside;
+  }
+
+  .super-14-h {
+    display: block;
+    text-align:center;
+  }
+
+
+  .super-14-team-1 {
+    text-align: center;
+    display: block;
+  }
+
+  .super-14-team-2 {
+    text-align: center;
+    display: block;
+  }
+
+  .super-14-bets {
+    text-align:center;
+    display: block;
+    margin: 0.4rem auto 0.6rem;
+  }
+  .super-14-bets.col-2 {
+    width:fit-content;
+    text-align:center;
+    /*display: block;*/
+  }
+
+
+}
+
