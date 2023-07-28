@@ -112,7 +112,7 @@ export class CardComponent {
   }
 
   ngAfterViewInit() {
-    console.log(this.results);
+    // console.log(this.results);
     for (let i = 0; i < this.results.length; i++){
       const result = this.results[i];
       const res = result.toLowerCase();

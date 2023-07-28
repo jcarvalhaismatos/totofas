@@ -33,7 +33,7 @@ export class SetResultsComponent {
   ngOnInit(): void {
     this.card = this.route.snapshot.data['card'];
     this.card.matches!.sort((a, b) => a.number! - b.number!);
-    console.log(this.card);
+    // console.log(this.card);
 
     this.resultsForm = this.formBuilder.group({
       resultsArray: this.formBuilder.array([])
@@ -58,7 +58,7 @@ export class SetResultsComponent {
       accept: () => {
         this.totobolaService.setResults(this.card.id!, this.resultsForm.value).subscribe({
           next: (data) => {
-            console.log(data);
+            // console.log(data);
             this.messageService.add({severity:'success', summary: 'Resultados definidos com sucesso', detail: 'A ser redirecionado para a página inicial'});
 
             this.router.navigate(['/home']);

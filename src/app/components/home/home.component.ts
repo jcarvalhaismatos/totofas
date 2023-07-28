@@ -15,7 +15,7 @@ export class HomeComponent {
 
   ngOnInit(): void {
     this.currentCard = this.route.snapshot.data["currentCard"];
-    console.log(this.currentCard);
+    // console.log(this.currentCard);
   }
 
 }

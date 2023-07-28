@@ -21,8 +21,8 @@ export class BetsComponent {
   ngOnInit(): void {
     this.cards = this.route.snapshot.data["cards"];
     this.scores = this.route.snapshot.data["scores"];
-    console.log(this.cards);
-    console.log(this.scores);
+    // console.log(this.cards);
+    // console.log(this.scores);
 
     // get a total of the score.best_score and number of times of the score.best_score for each user_id in score, but store also the user_name
     this.leaderboard = this.scores.reduce((acc: any[], score) => {
@@ -45,7 +45,7 @@ export class BetsComponent {
       return acc;
     }, []);
 
-    console.log(this.leaderboard);
+    // console.log(this.leaderboard);
   }
 
   getCardScores(cardId: number | undefined) {

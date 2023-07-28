@@ -61,13 +61,13 @@ export class ProfileComponent implements OnInit {
     this.successMessage = '';
 
     // this.profileForm.updateValueAndValidity()
-    console.log(this.profileForm);
+    // console.log(this.profileForm);
     if (this.profileForm.valid) {
       // Submit the form data to the server
       this.errorMessage = '';
       this.authService.updateUser(this.profileForm.value).subscribe({
         next: (data: any) => {
-          console.log(data);
+          // console.log(data);
           this.successMessage = 'Dados atualizados com sucesso.';
           localStorage.setItem('name', this.profileForm.get('name')!.value);
           localStorage.setItem('email', this.profileForm.get('email')!.value);

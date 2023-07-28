@@ -109,10 +109,10 @@ export class PasswordResetConfirmationComponent {
         password: this.newPasswordForm.value.password,
         confirmPassword: this.newPasswordForm.value.confirmPassword
       }
-      console.log(data);
+      // console.log(data);
       this.authService.resetPassword(data, this.token).subscribe({
          next: (response) => {
-           console.log(response);
+           // console.log(response);
            // this.router.navigate(['/login']);
            this.success = true;
          },

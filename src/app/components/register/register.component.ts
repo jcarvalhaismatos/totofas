@@ -60,13 +60,13 @@ export class RegisterComponent implements OnInit {
     this.successMessage = '';
 
     // this.registerForm.updateValueAndValidity()
-    console.log(this.registerForm);
+    // console.log(this.registerForm);
     if (this.registerForm.valid) {
       // Submit the form data to the server
       this.errorMessage = '';
       this.authService.createUser(this.registerForm.value, this.csrfToken).subscribe({
         next: (data: any) => {
-          console.log(data);
+          // console.log(data);
           this.successMessage = 'Registo bem sucedido.';
 
           setTimeout(() => {
