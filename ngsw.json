@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1690573392235,
+  "timestamp": 1690573599476,
   "index": "/totofas/index.html",
   "assetGroups": [
     {
@@ -63,7 +63,7 @@
     "/totofas/hue.8b1818380241e6ac.png": "f81ae627637a684614aa726e206c73ce099a01fd",
     "/totofas/index.html": "afc97c581dbe8114deaf0d3a15fdb5bc63ac9c9d",
     "/totofas/main.42d5150c19593466.js": "bdc08bdd491a290dc41eaf7a8cb04354e7f08aa0",
-    "/totofas/manifest.webmanifest": "d6d0c8962461099fcefa625446455e243ab121a1",
+    "/totofas/manifest.webmanifest": "5453842291abb1bea428f3b07a0ea1203746397f",
     "/totofas/polyfills.008a4abf0a45bac7.js": "c57dbdfc1715eb7eb125a38a4959d1c345ab350a",
     "/totofas/primeicons.0112589c5695a9ed.ttf": "ceeb46d594fde5cc507cdf8b70e38e78fe47653c",
     "/totofas/primeicons.943ab24c43224d29.svg": "d3332a45242b8f6edbf3f3c7176a280e7edcd961",
