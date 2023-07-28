@@ -44,8 +44,8 @@ h1 {
 
 @media (max-width: 576px) {
   .login-form {
-    width: 100vw;
-    padding: 1rem;
+    width: 96vw;
+    padding: 3rem 1rem 1rem;
   }
   .login-control {
     width: 90%;
