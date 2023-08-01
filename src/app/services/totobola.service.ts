@@ -2,7 +2,9 @@ import { Injectable } from '@angular/core';
 import {HttpClient} from "@angular/common/http";
 import {Card} from "../models/card.model";
 
-const backendbaseURL = 'http://127.0.0.1:8090/api';
+// const backendbaseURL = 'http://127.0.0.1:8090/api';
+const backendbaseURL = 'https://totofas-668a7c22aec9.herokuapp.com/api';
+
 
 @Injectable({
   providedIn: 'root'

@@ -4,7 +4,8 @@ import {Form} from "@angular/forms";
 import {map} from "rxjs";
 
 
-const backendbaseURL = 'http://127.0.0.1:8090/api';
+// const backendbaseURL = 'http://127.0.0.1:8090/api';
+const backendbaseURL = 'https://totofas-668a7c22aec9.herokuapp.com/api';
 
 
 @Injectable({
