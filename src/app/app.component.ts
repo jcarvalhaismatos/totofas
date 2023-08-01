@@ -20,15 +20,14 @@ export class AppComponent {
   onLogout(): void {
     this.authService.logout().subscribe({
       next: () => {
-        localStorage.removeItem('roles');
-        localStorage.removeItem('id');
-        localStorage.removeItem('email');
-        localStorage.removeItem('name');
-        localStorage.removeItem('token');
-        this.router.navigate(['/login']);
       }
     });
-
+    localStorage.removeItem('roles');
+    localStorage.removeItem('id');
+    localStorage.removeItem('email');
+    localStorage.removeItem('name');
+    localStorage.removeItem('token');
+    this.router.navigate(['/login']);
   }
   isLoggedIn(): boolean {
     return localStorage.getItem('name') !== null;
