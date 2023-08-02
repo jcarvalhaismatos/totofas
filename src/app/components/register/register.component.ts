@@ -17,7 +17,7 @@ export class RegisterComponent implements OnInit {
 
   constructor(private authService: AuthService, private router: Router) {
     this.registerForm = new FormGroup({
-      name: new FormControl('', [Validators.required, Validators.minLength(4)]),
+      name: new FormControl('', [Validators.required, Validators.minLength(3)]),
       email: new FormControl('', [Validators.required, Validators.email]),
       password: new FormControl('', [Validators.required]),
       confirmPassword: new FormControl('', [Validators.required])
@@ -92,6 +92,9 @@ export class RegisterComponent implements OnInit {
       }
       else if (this.registerForm.get('name')?.hasError('required')) {
         this.errorMessage = 'O nome é obrigatório e deve ter 4 ou mais caracteres.';
+      }
+      else if (this.registerForm.get('name')?.hasError('minlength')) {
+        this.errorMessage = 'O nome deve ter 3 ou mais caracteres.';
       }
       else {
         this.errorMessage = 'Por favor preencha o formulário corretamente.';

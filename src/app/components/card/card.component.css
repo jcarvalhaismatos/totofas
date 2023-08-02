@@ -49,6 +49,13 @@ ol {
   display: inline;
 }
 
+.matches-heading {
+  padding-left: 2.5rem;
+}
+
+.bet-heading {
+  padding-left: 2.5rem;
+}
 
 
 /*make it responsive and center titles*/
@@ -62,6 +69,14 @@ ol {
 
   h1 {
     text-align: center;
+  }
+
+  .matches-heading {
+    padding-left:0;
+  }
+
+  .bet-heading {
+    padding-left: 0;
   }
 
  .heading {

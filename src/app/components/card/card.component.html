@@ -5,14 +5,14 @@
   <!--  <h3>Partidas</h3>-->
   <div class=" row">
     <div class="heading col-md-4">
-      <h3>Partidas</h3>
+      <h3 class="matches-heading">Partidas</h3>
     </div>
     <div class="bet-headings">
       <div class="col-md-2 right-cols first-bet-heading">
-        <h3>Aposta 1</h3>
+        <h3 class="bet-heading">Aposta 1</h3>
       </div>
       <div class="col-md-2 right-cols second-bet-heading">
-        <h3>Aposta 2</h3>
+        <h3 class="bet-heading">Aposta 2</h3>
       </div>
     </div>
     <form [formGroup]="betForm">
@@ -89,10 +89,10 @@
         </div>
       </ol>
       <div *ngIf="submittable">
-        <span>
+        <div class="text-center">
           <button [disabled]="!betForm.valid" [class]="{'button-disabled': !betForm.valid}" role="button"
                   (click)="bet($event)">Apostar</button>
-        </span>
+        </div>
       </div>
       <!--      TODO check permissions-->
 
