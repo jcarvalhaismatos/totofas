@@ -82,14 +82,14 @@ export class CardComponent {
       }
     }
 
-    let endDate;
-    endDate = new Date(this.card.start_date!.getTime() + 6 * 24 * 60 * 60 * 1000);
-    endDate.setHours(14);
-    let validDate = new Date() < endDate;
-    console.log("validDate: ", validDate);
-    console.log("endDate", endDate);
+    // let endDate;
+    // endDate = new Date(this.card.start_date!.getTime() + 6 * 24 * 60 * 60 * 1000);
+    // endDate.setHours(14);
+    // let validDate = new Date() < endDate;
+    // console.log("validDate: ", validDate);
+    // console.log("endDate", endDate);
 
-    this.submittable = !this.card.placed_bet! && validDate && !this.card.results_available && this.editable;
+    this.submittable = !this.card.placed_bet! && true && !this.card.results_available && this.editable;
     this.betForm = this.formBuilder.group({
       firstBet: this.formBuilder.array([]),
       secondBet: this.formBuilder.array([])
