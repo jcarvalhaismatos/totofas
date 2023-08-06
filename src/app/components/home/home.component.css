@@ -2,17 +2,17 @@ h2 {
   padding-left: 3rem;
   padding-bottom: 2rem;
 }
-a {
-  margin-left: 3rem;
-}
+/*a {*/
+/*  margin-left: 3rem;*/
+/*}*/
 
 h4 {
   text-align: center;
 }
 
 @media (max-width: 576px) {
-  a {
-    margin-left: 0;
-  }
+  /*a {*/
+  /*  margin-left: 0;*/
+  /*}*/
 }
 
