@@ -34,6 +34,8 @@ import {
   PasswordResetConfirmationComponent
 } from "./components/password-reset-confirmation/password-reset-confirmation.component";
 import { ServiceWorkerModule } from '@angular/service-worker';
+import {ProgressSpinnerModule} from "primeng/progressspinner";
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 
 @NgModule({
@@ -51,35 +53,37 @@ import { ServiceWorkerModule } from '@angular/service-worker';
     PasswordResetComponent,
     PasswordResetConfirmationComponent
   ],
-  imports: [
-    BrowserModule,
-    BrowserAnimationsModule,
-    NgbModule,
-    AppRoutingModule,
-    RouterOutlet,
-    PasswordModule,
-    ButtonModule,
-    InputTextModule,
-    HttpClientModule,
-    FormsModule,
-    ReactiveFormsModule,
-    RouterLink,
-    TooltipModule,
-    RadioButtonModule,
-    StyleClassModule,
-    ToastModule,
-    ConfirmPopupModule,
-    CardModule,
-    DividerModule,
-    AccordionModule,
-    TableModule,
-    ServiceWorkerModule.register('ngsw-worker.js', {
-      enabled: !isDevMode(),
-      // Register the ServiceWorker as soon as the application is stable
-      // or after 30 seconds (whichever comes first).
-      registrationStrategy: 'registerWhenStable:30000'
-    })
-  ],
+    imports: [
+        BrowserModule,
+        BrowserAnimationsModule,
+        NgbModule,
+        AppRoutingModule,
+        RouterOutlet,
+        PasswordModule,
+        ButtonModule,
+        InputTextModule,
+        HttpClientModule,
+        FormsModule,
+        ReactiveFormsModule,
+        RouterLink,
+        TooltipModule,
+        RadioButtonModule,
+        StyleClassModule,
+        ToastModule,
+        ConfirmPopupModule,
+        CardModule,
+        DividerModule,
+        AccordionModule,
+        TableModule,
+        ServiceWorkerModule.register('ngsw-worker.js', {
+            enabled: !isDevMode(),
+            // Register the ServiceWorker as soon as the application is stable
+            // or after 30 seconds (whichever comes first).
+            registrationStrategy: 'registerWhenStable:30000'
+        }),
+        ProgressSpinnerModule,
+        FontAwesomeModule
+    ],
   providers: [],
   bootstrap: [AppComponent]
 })

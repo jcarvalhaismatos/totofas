@@ -1,4 +1,4 @@
-<h2>Tabela de liderança dos últimos  {{cards.length}} jogos</h2>
+<h2>Tabela de liderança do{{cards.length > 1 ? 's' : ''}} último{{cards.length > 1 ? 's' : ''}}  {{cards.length > 1 ? cards.length : ''}} jogo{{cards.length > 1 ? 's' : ''}}</h2>
 <div class="container">
 
   <p-table  sortField="penalty" [sortOrder]="1" [value]="leaderboard" [scrollable]="true" class="p-datatable-sm" styleClass="p-datatable-striped" scrollWidth="1000px" scrollHeight="400px">

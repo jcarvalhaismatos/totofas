@@ -82,10 +82,15 @@ export class CardComponent {
       }
     }
 
+    const startDayOfWeek = new Date(this.card.start_date?.toString()!)?.getDay();
     let endDate;
-    endDate = new Date(new Date(this.card.start_date?.toString()!)?.getTime() + 6 * 24 * 60 * 60 * 1000);
+    endDate = new Date(new Date(this.card.start_date?.toString()!)?.getTime() + (6 - startDayOfWeek ) * 24 * 60 * 60 * 1000);
     endDate.setHours(14);
     endDate.setMinutes(0);
+    console.log('Card end date: ', endDate)
+    // dont just add 6 days, make it so that it is the next saturday
+
+
     let validDate = new Date() < endDate;
 
     this.submittable = !this.card.placed_bet! && validDate && !this.card.results_available && this.editable;

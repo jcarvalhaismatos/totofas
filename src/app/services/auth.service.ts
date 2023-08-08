@@ -13,7 +13,8 @@ const backendbaseURL = 'https://totofas-668a7c22aec9.herokuapp.com/api';
 })
 export class AuthService {
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {
+  }
 
   login(loginData: any, csrfToken: string) {
     return this.http.post(`${backendbaseURL}/auth/login`, loginData, {
@@ -59,12 +60,12 @@ export class AuthService {
 
   sendPasswordResetEmail(data: { email: any }, csrfToken: string) {
     return this.http.post(`${backendbaseURL}/auth/reset-password`, data, {
-      headers: {
-        'X-CSRFToken': csrfToken
-      },
-      withCredentials: true,
-      observe: 'response',
-    }
+        headers: {
+          'X-CSRFToken': csrfToken
+        },
+        withCredentials: true,
+        observe: 'response',
+      }
     ).pipe(
       map((response: HttpResponse<any>) => {
         return response;
@@ -84,16 +85,5 @@ export class AuthService {
       }));
   }
 
-  confirmToken(data: { id_user: string; token: string }, csrfToken: string) {
-    return this.http.post(`${backendbaseURL}/auth/confirm-token`, data, {
-      headers: {
-        'X-CSRFToken': csrfToken
-      },
-      withCredentials: true,
-      observe: 'response',
-    }).pipe(
-      map((response: HttpResponse<any>) => {
-        return response;
-      }));
-  }
 }
+
