@@ -1,10 +1,19 @@
 h3, h2 {
-  padding-left: 3rem;
+  /*padding-left: 3rem;*/
   padding-bottom: 2rem;
+  text-align:center;
+  margin-left: 1.2rem;
+  margin-right: 1.2rem;
 }
 
 .p-accordion {
   max-width: 50%;
+}
+
+
+.no-results {
+  text-align: center;
+  margin-top: 1rem;
 }
 
 @media (max-width: 576px) {

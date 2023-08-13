@@ -32,7 +32,7 @@
   <app-card [editable]="false" [card]="card"></app-card>
 
   <div class="container">
-  <p-accordion class="weekly-table">
+  <p-accordion class="weekly-table" *ngIf="cardResultsAvailable(card.id)">
     <p-accordionTab header="Resultados globais">
       <p-table sortField="best_score" [sortOrder]="-1" [value]="getCardScores(card.id)" [scrollable]="true" styleClass="p-datatable-striped" class="p-datatable-sm">
         <ng-template pTemplate="header">
@@ -55,8 +55,8 @@
       </p-table>
     </p-accordionTab>
   </p-accordion>
+    <p class="no-results" *ngIf="!cardResultsAvailable(card.id)">Ainda não existem resultados</p>
   </div>
   <p-divider *ngIf="!last"></p-divider>
 </div>
 
-```

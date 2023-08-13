@@ -64,6 +64,17 @@ button:hover {
   background: #00a07b !important;
 }
 
+.p-accordion.p-component {
+  margin-left: 1.8rem;
+}
+
+@media (max-width: 576px) {
+  .p-accordion.p-component {
+    margin-left: 0;
+  }
+}
+
+
 /*.result::after {*/
 /*  position: absolute;*/
 /*  content: '';*/

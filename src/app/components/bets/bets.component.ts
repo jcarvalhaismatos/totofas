@@ -55,4 +55,8 @@ export class BetsComponent {
   getUserId() {
     return Number(localStorage.getItem('id'));
   }
+
+  cardResultsAvailable(cardId: number | undefined) {
+    return this.scores.filter(score => score.card_id === cardId).length > 0;
+  }
 }

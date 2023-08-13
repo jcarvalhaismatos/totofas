@@ -1,6 +1,9 @@
 h2 {
   padding-left: 3rem;
   padding-bottom: 2rem;
+  text-align: center;
+  margin-left: 1.2rem;
+  margin-right: 1.2rem;
 }
 /*a {*/
 /*  margin-left: 3rem;*/
@@ -8,6 +11,8 @@ h2 {
 
 h4 {
   text-align: center;
+  margin-left: 1.2rem;
+  margin-right: 1.2rem;
 }
 
 @media (max-width: 576px) {

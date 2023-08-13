@@ -23,7 +23,7 @@
         <span class="match-descriptor"
               pTooltip="{{'Jogo n.º ' + match.number + '\n' + match.first_team!.name + ' - ' + match.second_team!.name + '\n' + match.competition }}"
               [tooltipOptions]="tooltipOptions">
-          <p class="numeration">{{match.number! < 10 ? '&nbsp;&nbsp;' + match.number! : match.number}}. </p><strong>{{ match.first_team!.name }}</strong> VS. <strong>{{ match.second_team!.name }}</strong>
+          <p class="numeration">{{match.number! < 10 ? '&nbsp;&nbsp;' + match.number! : match.number}}. </p><strong>{{ match.first_team!.name }}</strong><p class="versus"> VS. </p><strong>{{ match.second_team!.name }}</strong>
         </span>
             </div>
 

@@ -87,8 +87,23 @@ export class CardComponent {
     endDate = new Date(new Date(this.card.start_date?.toString()!)?.getTime() + (6 - startDayOfWeek ) * 24 * 60 * 60 * 1000);
     endDate.setHours(14);
     endDate.setMinutes(0);
+    // dont just add 6 days, make it so that it is the next saturday at 14:00 in Portugal
+    // endDate = new Date(new Date(this.card.start_date?.toString()!)?.getTime() + (6 - startDayOfWeek ) * 24 * 60 * 60 * 1000);
+    // // make it so it follows the portuguese timezone wether it is summer or winter
+    //
+    // // get wether daylight avings are on or off in Portugal
+    // let dst = new Date().getTimezoneOffset() < new Date(new Date().getFullYear(), 1, 1).getTimezoneOffset(); // on January 1st DST is off
+    //
+    // if (dst) {
+    //   console.log('Daylight savings time is on')
+    //   endDate.setUTCHours(13, 0);
+    // }
+    // else {
+    //   endDate.setUTCHours(14, 0);
+    // }
+
+    // endDate.getutc
     console.log('Card end date: ', endDate)
-    // dont just add 6 days, make it so that it is the next saturday
 
 
     let validDate = new Date() < endDate;
@@ -101,10 +116,10 @@ export class CardComponent {
     if (!this.card.placed_bet) {
       for (let i = 0; i < this.card.matches!.length - 1; i++) {
         //   add a pair match.number, bet option to firstBet and secondBet
-        this.firstBet.push(new FormControl({value: '', disabled: !this.editable}, Validators.required));
-        this.secondBet.push(new FormControl({value: '', disabled: !this.editable}, Validators.required));
+        this.firstBet.push(new FormControl({value: '', disabled: !this.submittable}, Validators.required));
+        this.secondBet.push(new FormControl({value: '', disabled: !this.submittable}, Validators.required));
       }
-      this.firstBet.push(new FormControl({value: '', disabled: !this.editable}, Validators.required));
+      this.firstBet.push(new FormControl({value: '', disabled: !this.submittable}, Validators.required));
     }
     else {
       let firstBets = this.card.bets?.filter(bet => bet.bet_batch === 1);
