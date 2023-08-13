@@ -7,6 +7,7 @@ import {CardResolver} from "../../services/card.resolver";
 import {Form, FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
 import {Router} from "@angular/router";
 import { Pipe, PipeTransform } from '@angular/core';
+import html2canvas, {Options} from "html2canvas";
 
 
 
@@ -35,10 +36,12 @@ export class CardComponent {
   @ViewChild('cardContainer') cardContainer!: ElementRef;
   @Input()  public card!: Card;
   @Input() public editable: boolean = true;
+  @Input() public differentUserPage: boolean = false;
   public lastMatch!: Match;
   // public matches: Match[] | undefined = [];
   public submittable: boolean = false;
   private results: string[] = [];
+  public divElement: HTMLDivElement | null = null;
 
   public tooltipOptions: TooltipOptions = {
     tooltipPosition: 'right',
@@ -72,6 +75,7 @@ export class CardComponent {
     this.card.matches!.sort((a, b) => a.number! - b.number!);
     this.lastMatch = this.card.matches![this.card.matches!.length - 1];
     this.card.results_available! = this.card.matches!.every(match => match.winner !== null);
+
     // this.card.results_available! = true;
 
     if (this.card.results_available) {
@@ -103,7 +107,7 @@ export class CardComponent {
     // }
 
     // endDate.getutc
-    console.log('Card end date: ', endDate)
+    // console.log('Card end date: ', endDate)
 
 
     let validDate = new Date() < endDate;
@@ -139,6 +143,8 @@ export class CardComponent {
 
   ngAfterViewInit() {
     // console.log(this.results);
+    this.divElement = this.cardContainer.nativeElement;
+
     for (let i = 0; i < this.results.length; i++){
       const result = this.results[i];
       const res = result.toLowerCase();
@@ -181,6 +187,55 @@ export class CardComponent {
       },
       reject: () => {
       }
+    });
+  }
+
+  downloadImage() {
+    const dateString = new Date(this.card.start_date!.toString()).toLocaleDateString();
+    const viewport = document.querySelector('meta[name=viewport]');
+    viewport!.setAttribute('content', 'width=1400, initial-scale=1');
+    const promise = html2canvas(this.divElement!,
+      {scrollX: 0, scrollY: -window.scrollY, width: this.divElement!.scrollWidth,
+        height: this.divElement!.scrollHeight + 75, scale: 2, backgroundColor: '#ffffff', useCORS: true,
+        ignoreElements: (element) => {
+          return element.classList.contains('card-button');
+        },
+
+        // windowWidth: '1200px',
+        // windowWidth: 120000,
+        // windowHeight: 4720,
+        onclone: (document, element) => {
+        // change the viewport
+
+        //   add the card date at the top has a h1
+          const date = document.createElement('h1');
+          date.style.textAlign = 'center';
+          date.innerText = 'Aposta da semana de ' + dateString;
+
+          // add also the user name
+          const user = document.createElement('h3');
+          user.style.textAlign = 'center';
+          user.innerText = 'por: ' + localStorage.getItem('name');
+          user.style.fontWeight = '380';
+
+          element.insertBefore(user, element.firstChild);
+
+          element.insertBefore(date, element.firstChild);
+
+        }
+      });
+
+
+
+    promise.then((blob) => {
+      const viewport = document.querySelector('meta[name=viewport]');
+      viewport!.setAttribute('content', 'width=device-width, initial-scale=1');
+
+
+      const link = document.createElement('a');
+      link.href = blob.toDataURL();
+      link.download = 'aposta_'+ dateString.replaceAll('\/', '-')  +'.png';
+      link.click();
     });
   }
 

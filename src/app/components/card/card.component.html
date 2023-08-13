@@ -88,13 +88,19 @@
 
         </div>
       </ol>
-      <div *ngIf="submittable">
+      <div class="card-button" *ngIf="submittable">
         <div class="text-center">
           <button [disabled]="!betForm.valid" [class]="{'button-disabled': !betForm.valid}" role="button"
                   (click)="bet($event)">Apostar</button>
         </div>
       </div>
-      <!--      TODO check permissions-->
+      <div *ngIf="card.placed_bet && !card.results_available && !differentUserPage" class="card-button">
+<!--      <div class="card-button">-->
+        <div class="text-center">
+          <button role="button"
+                  (click)="downloadImage()"><p class="save-bet-text">Guardar aposta  </p> <i class="pi pi-image"></i></button>
+        </div>
+      </div>
 
     </form>
 

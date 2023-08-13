@@ -61,12 +61,33 @@ ol {
   display: inline;
 }
 
+.save-bet-text {
+  display: inline;
+  vertical-align: bottom;
+}
+
+i {
+  vertical-align: text-bottom;
+/*  increase size*/
+  font-size: 1.2rem;
+  margin-left: 0.5rem;
+}
+
 /*make it responsive and center titles*/
 
 @media (max-width: 576px) {
   /*.banner {*/
   /*  padding: 1rem;*/
   /*  width: 100vw;*/
+  /*}*/
+
+
+  /*i {*/
+  /*  vertical-align: text-bottom;*/
+  /*}*/
+
+  /*.save-bet-text {*/
+  /*  vertical-align: bottom;*/
   /*}*/
 
 

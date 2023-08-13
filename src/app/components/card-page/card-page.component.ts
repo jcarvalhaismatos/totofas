@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import {Card} from "../../models/card.model";
+import {ActivatedRoute, Router} from "@angular/router";
 
 @Component({
   selector: 'app-card-page',
@@ -7,4 +9,12 @@ import { Component } from '@angular/core';
 })
 export class CardPageComponent {
 
+    public card!: Card;
+    constructor(private route: ActivatedRoute, private router: Router) {
+      this.card = this.route.snapshot.data["card"];
+      if (this.card == null) {
+        console.log("No card found");
+        this.router.navigate(['/home']);
+      }
+    }
 }

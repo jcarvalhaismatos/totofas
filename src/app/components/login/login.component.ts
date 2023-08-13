@@ -27,6 +27,7 @@ export class LoginComponent implements OnInit {
 
   onLogin() {
     // console.log(this.loginForm.value);
+    this.errorMessage = '';
     const email = this.loginForm.get('username')?.value;
     const password = this.loginForm.get('password')?.value;
     if (!email || !password) {

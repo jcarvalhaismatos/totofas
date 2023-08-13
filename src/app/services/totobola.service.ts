@@ -70,4 +70,13 @@ export class TotobolaService {
       withCredentials: true
     });
   }
+
+  getPlacedCardBet(cardId: number,userId: number) {
+    return this.http.get<Card>(`${backendbaseURL}/cards/${cardId}/bets/${userId}`, {
+      headers: {
+        'Authorization': 'Token ' + localStorage.getItem('token')
+      },
+      withCredentials: true
+    });
+  }
 }
