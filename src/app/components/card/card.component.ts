@@ -222,14 +222,15 @@ export class CardComponent {
 
           element.insertBefore(date, element.firstChild);
 
-        }
+        },
+
       });
 
-
+    // const viewport = document.querySelector('meta[name=viewport]');
+    viewport!.setAttribute('content', 'width=device-width, initial-scale=1');
 
     promise.then((blob) => {
-      const viewport = document.querySelector('meta[name=viewport]');
-      viewport!.setAttribute('content', 'width=device-width, initial-scale=1');
+
 
 
       const link = document.createElement('a');
