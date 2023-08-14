@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1691956130891,
+  "timestamp": 1691981526975,
   "index": "/totofas/index.html",
   "assetGroups": [
     {
@@ -13,7 +13,7 @@
       "urls": [
         "/totofas/favicon.ico",
         "/totofas/index.html",
-        "/totofas/main.c4a06e15c5409b54.js",
+        "/totofas/main.bc78aa2cbfb6dc80.js",
         "/totofas/manifest.webmanifest",
         "/totofas/polyfills.008a4abf0a45bac7.js",
         "/totofas/primeng-theme.f212cb5e978a4cd2.css",
@@ -61,8 +61,8 @@
     "/totofas/color.dae87a04d07ca92b.png": "ff4c4bcb2207891b292f544edb4da9d2df5d45cf",
     "/totofas/favicon.ico": "d60995ff5bfd05198fd07b8c1dff15411b92c343",
     "/totofas/hue.8b1818380241e6ac.png": "f81ae627637a684614aa726e206c73ce099a01fd",
-    "/totofas/index.html": "df61ce2a372faac58935843b10be1d72425689b4",
-    "/totofas/main.c4a06e15c5409b54.js": "d842e94e7d5a1f2d0312f7f7a239048a831f31dd",
+    "/totofas/index.html": "e5cb3e52504e88326109fcb3f6205c5e6597558b",
+    "/totofas/main.bc78aa2cbfb6dc80.js": "730a5d4d9f8aa4ab9e302ca1ca73aef87fa4a091",
     "/totofas/manifest.webmanifest": "5453842291abb1bea428f3b07a0ea1203746397f",
     "/totofas/polyfills.008a4abf0a45bac7.js": "c57dbdfc1715eb7eb125a38a4959d1c345ab350a",
     "/totofas/primeicons.0112589c5695a9ed.ttf": "ceeb46d594fde5cc507cdf8b70e38e78fe47653c",
