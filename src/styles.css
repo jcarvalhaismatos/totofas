@@ -99,6 +99,9 @@ button:hover {
 .p-radiobutton.p-radiobutton-checked.not-result div.p-radiobutton-box.p-disabled{
   background: #de1515;
 }
+.p-radiobutton.p-radiobutton-checked.null-result div.p-radiobutton-box.p-disabled{
+  background: #f1da29;
+}
 
 
 

@@ -74,7 +74,8 @@ export class CardComponent {
   ngOnInit(): void {
     this.card.matches!.sort((a, b) => a.number! - b.number!);
     this.lastMatch = this.card.matches![this.card.matches!.length - 1];
-    this.card.results_available! = this.card.matches!.every(match => match.winner !== null);
+    this.card.results_available! = this.card.matches!.some(match => match.winner !== null);
+    console.log(this.card)
 
     // this.card.results_available! = true;
 
@@ -82,10 +83,11 @@ export class CardComponent {
       // const betOptions = ['HOME', 'DRAW', 'AWAY'];
       for (let i = 0; i < this.card.matches!.length; i++) {
         const match = this.card.matches![i];
-        this.results.push(match.winner!);
+        this.results.push(match.winner! ?? 'NULL');
       }
     }
 
+    // new Date()
     const startDayOfWeek = new Date(this.card.start_date?.toString()!)?.getDay();
     let endDate;
     endDate = new Date(new Date(this.card.start_date?.toString()!)?.getTime() + (6 - startDayOfWeek ) * 24 * 60 * 60 * 1000);
@@ -145,19 +147,29 @@ export class CardComponent {
     // console.log(this.results);
     this.divElement = this.cardContainer.nativeElement;
 
-    for (let i = 0; i < this.results.length; i++){
+    for (let i = 0; i < this.results.length; i++) {
       const result = this.results[i];
       const res = result.toLowerCase();
-      //   add class "result" to the element #first-bet-match-$i .$res-option
-      this.cardContainer.nativeElement.querySelector(`#first-bet-match-${i + 1} .${res}-radio-button`)?.classList.add('result');
-      this.cardContainer.nativeElement.querySelector(`#second-bet-match-${i + 1} .${res}-radio-button`)?.classList.add('result');
 
-    //   add not-result to the other two
-      const notResult = ['home', 'draw', 'away'].filter(option => option !== res);
-      this.cardContainer.nativeElement.querySelector(`#first-bet-match-${i + 1} .${notResult[0]}-radio-button`)?.classList.add('not-result');
-      this.cardContainer.nativeElement.querySelector(`#first-bet-match-${i + 1} .${notResult[1]}-radio-button`)?.classList.add('not-result');
-      this.cardContainer.nativeElement.querySelector(`#second-bet-match-${i + 1} .${notResult[0]}-radio-button`)?.classList.add('not-result');
-      this.cardContainer.nativeElement.querySelector(`#second-bet-match-${i + 1} .${notResult[1]}-radio-button`)?.classList.add('not-result');
+      if (result !== 'NULL') {
+        //   add class "result" to the element #first-bet-match-$i .$res-option
+        this.cardContainer.nativeElement.querySelector(`#first-bet-match-${i + 1} .${res}-radio-button`)?.classList.add('result');
+        this.cardContainer.nativeElement.querySelector(`#second-bet-match-${i + 1} .${res}-radio-button`)?.classList.add('result');
+
+        //   add not-result to the other two
+        const notResult = ['home', 'draw', 'away'].filter(option => option !== res);
+        this.cardContainer.nativeElement.querySelector(`#first-bet-match-${i + 1} .${notResult[0]}-radio-button`)?.classList.add('not-result');
+        this.cardContainer.nativeElement.querySelector(`#first-bet-match-${i + 1} .${notResult[1]}-radio-button`)?.classList.add('not-result');
+        this.cardContainer.nativeElement.querySelector(`#second-bet-match-${i + 1} .${notResult[0]}-radio-button`)?.classList.add('not-result');
+        this.cardContainer.nativeElement.querySelector(`#second-bet-match-${i + 1} .${notResult[1]}-radio-button`)?.classList.add('not-result');
+      }
+      else {
+        const options = ['home', 'draw', 'away'];
+        for (const option of options) {
+          this.cardContainer.nativeElement.querySelector(`#first-bet-match-${i + 1} .${option}-radio-button`)?.classList.add('null-result');
+          this.cardContainer.nativeElement.querySelector(`#second-bet-match-${i + 1} .${option}-radio-button`)?.classList.add('null-result');
+        }
+      }
     }
   }
 
@@ -248,5 +260,61 @@ export class CardComponent {
       this.firstBet.controls.at(match.number! - 1)!.setValue('HOME');
       this.secondBet.controls.at(match.number! - 1)!.setValue('AWAY');
     }
+  }
+
+  shareImageToWhatsApp() {
+    const dateString = new Date(this.card.start_date!.toString()).toLocaleDateString();
+    const viewport = document.querySelector('meta[name=viewport]');
+    viewport!.setAttribute('content', 'width=1400, initial-scale=1');
+    const promise = html2canvas(this.divElement!,
+      {scrollX: 0, scrollY: -window.scrollY, width: this.divElement!.scrollWidth,
+        height: this.divElement!.scrollHeight + 75, scale: 2, backgroundColor: '#ffffff', useCORS: true,
+        ignoreElements: (element) => {
+          return element.classList.contains('card-button');
+        },
+
+        // windowWidth: '1200px',
+        // windowWidth: 120000,
+        // windowHeight: 4720,
+        onclone: (document, element) => {
+          // change the viewport
+
+          //   add the card date at the top has a h1
+          const date = document.createElement('h1');
+          date.style.textAlign = 'center';
+          date.innerText = 'Aposta da semana de ' + dateString;
+
+          // add also the user name
+          const user = document.createElement('h3');
+          user.style.textAlign = 'center';
+          user.innerText = 'por: ' + localStorage.getItem('name');
+          user.style.fontWeight = '380';
+
+          element.insertBefore(user, element.firstChild);
+          element.insertBefore(date, element.firstChild);
+        },
+
+      });
+
+    // const viewport = document.querySelector('meta[name=viewport]');
+    viewport!.setAttribute('content', 'width=device-width, initial-scale=1');
+
+    promise.then((blob) => {
+
+      // const link = document.createElement('a');
+      // link.href = blob.toDataURL();
+      // link.download = 'aposta_'+ dateString.replaceAll('\/', '-')  +'.png';
+      // link.click();
+
+      //   share to whatsapp
+      const whatsappLink = 'whatsapp://send?text=Olá! Aqui está a minha aposta para a semana de ' + dateString + ':\n' +
+        'https://totobola.herokuapp.com/totobola/cards/' + this.card.id;
+
+      const wl = "https://wa.me/?text=Check%20out%20this%20image:%20[" + blob.toDataURL() + "]"
+
+      window.open(wl, '_blank');
+
+
+    });
   }
 }
