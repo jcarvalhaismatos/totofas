@@ -8,7 +8,7 @@ import {Form, FormArray, FormBuilder, FormControl, FormGroup, Validators} from "
 import {Router} from "@angular/router";
 import { Pipe, PipeTransform } from '@angular/core';
 import html2canvas, {Options} from "html2canvas";
-
+import { DateTime } from 'luxon';
 
 
 
@@ -86,6 +86,11 @@ export class CardComponent {
         this.results.push(match.winner! ?? 'NULL');
       }
     }
+    // get the current datetime in Portugal
+
+    const portugalTimezone = new Date().toLocaleString("en-US", {timeZone: "Europe/Madrid"});
+    // console.log(portugalTimezone)
+
 
     // new Date()
     const startDayOfWeek = new Date(this.card.start_date?.toString()!)?.getDay();
@@ -93,26 +98,20 @@ export class CardComponent {
     endDate = new Date(new Date(this.card.start_date?.toString()!)?.getTime() + (6 - startDayOfWeek ) * 24 * 60 * 60 * 1000);
     endDate.setHours(14);
     endDate.setMinutes(0);
-    // dont just add 6 days, make it so that it is the next saturday at 14:00 in Portugal
-    // endDate = new Date(new Date(this.card.start_date?.toString()!)?.getTime() + (6 - startDayOfWeek ) * 24 * 60 * 60 * 1000);
-    // // make it so it follows the portuguese timezone wether it is summer or winter
-    //
-    // // get wether daylight avings are on or off in Portugal
-    // let dst = new Date().getTimezoneOffset() < new Date(new Date().getFullYear(), 1, 1).getTimezoneOffset(); // on January 1st DST is off
-    //
-    // if (dst) {
-    //   console.log('Daylight savings time is on')
-    //   endDate.setUTCHours(13, 0);
-    // }
-    // else {
-    //   endDate.setUTCHours(14, 0);
-    // }
 
-    // endDate.getutc
+    // create a luxon date
+    const luxonEndDate = DateTime.fromJSDate(endDate);
+    console.log('Luxon end date: ', luxonEndDate.toString())
+
     // console.log('Card end date: ', endDate)
+    const lisbonTime = DateTime.local().setZone('Europe/Lisbon');
+    console.log('Lisbon time: ', lisbonTime.toString())
 
 
-    let validDate = new Date() < endDate;
+
+
+
+    let validDate = lisbonTime < luxonEndDate;
 
     this.submittable = !this.card.placed_bet! && validDate && !this.card.results_available && this.editable;
     this.betForm = this.formBuilder.group({

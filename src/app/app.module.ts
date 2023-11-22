@@ -82,7 +82,8 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
             registrationStrategy: 'registerWhenStable:30000'
         }),
         ProgressSpinnerModule,
-        FontAwesomeModule
+        FontAwesomeModule,
+        TabViewModule
     ],
   providers: [],
   bootstrap: [AppComponent]

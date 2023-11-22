@@ -14,10 +14,15 @@ export class CardResolver implements Resolve<Card>{
   constructor(private totobolaService: TotobolaService) {}
 
   resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<Card> {
-    if (typeof route.component === typeof HomeComponent) {
+    console.log(route.component);
+    console.log(typeof route.component);
+    if (route.component === HomeComponent) {
+      console.log(route.params['cardId']);
+
       return this.totobolaService.getCurrentCard();
     }
-    else if (typeof route.component === typeof CardPageComponent) {
+    else if (route.component === CardPageComponent) {
+      console.log(route.params['cardId']);
       return this.totobolaService.getPlacedCardBet(route.params['cardId'], route.params['userId']);
     }
     else {
