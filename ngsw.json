@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1700694483655,
+  "timestamp": 1700868475212,
   "index": "/totofas/index.html",
   "assetGroups": [
     {
@@ -13,12 +13,12 @@
       "urls": [
         "/totofas/favicon.ico",
         "/totofas/index.html",
-        "/totofas/main.001ddc8ce952fd8b.js",
+        "/totofas/main.3105a1f420d1a20f.js",
         "/totofas/manifest.webmanifest",
         "/totofas/polyfills.008a4abf0a45bac7.js",
         "/totofas/primeng-theme.f212cb5e978a4cd2.css",
         "/totofas/runtime.d91a50462b4aa596.js",
-        "/totofas/styles.cf39405cbe481467.css"
+        "/totofas/styles.88ca7978a76e001c.css"
       ],
       "patterns": []
     },
@@ -61,8 +61,8 @@
     "/totofas/color.dae87a04d07ca92b.png": "ff4c4bcb2207891b292f544edb4da9d2df5d45cf",
     "/totofas/favicon.ico": "d60995ff5bfd05198fd07b8c1dff15411b92c343",
     "/totofas/hue.8b1818380241e6ac.png": "f81ae627637a684614aa726e206c73ce099a01fd",
-    "/totofas/index.html": "94292222d7b9f8578a3495cf868bd2ab8ed90bce",
-    "/totofas/main.001ddc8ce952fd8b.js": "fffd7f3c94816a292fde2c6f38a0dd715f409b3e",
+    "/totofas/index.html": "e4f57d63a095e1e2fd1caca3c13b49d62fe99ceb",
+    "/totofas/main.3105a1f420d1a20f.js": "6a160e550b5707c80ad638af8efbe2be89d01ba5",
     "/totofas/manifest.webmanifest": "5453842291abb1bea428f3b07a0ea1203746397f",
     "/totofas/polyfills.008a4abf0a45bac7.js": "c57dbdfc1715eb7eb125a38a4959d1c345ab350a",
     "/totofas/primeicons.0112589c5695a9ed.ttf": "ceeb46d594fde5cc507cdf8b70e38e78fe47653c",
@@ -71,7 +71,7 @@
     "/totofas/primeicons.f8b9e8a4e401b603.woff": "b1648b50be13350fde8b5d9a6fe78354ddcc43e4",
     "/totofas/primeng-theme.f212cb5e978a4cd2.css": "8d13f23ea6a75c2bcd7f3c4e08e02d2f02a8e4ee",
     "/totofas/runtime.d91a50462b4aa596.js": "82e3ab174de5b9ba52fbd9cdf90524b6af89ac46",
-    "/totofas/styles.cf39405cbe481467.css": "f852ee3b551f6fc6dbedcb77b2e1c00cc83cb1f1"
+    "/totofas/styles.88ca7978a76e001c.css": "3136a431deee97c3f6dab5c7f8040e33d9756fc1"
   },
   "navigationUrls": [
     {
