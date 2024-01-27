@@ -230,7 +230,7 @@ for (let i = 0; i < firstBetsCopy.length - 1; i++) {
     viewport!.setAttribute('content', 'width=1400, initial-scale=1');
     const promise = html2canvas(this.divElement!,
       {scrollX: 0, scrollY: -window.scrollY, width: this.divElement!.scrollWidth,
-        height: this.divElement!.scrollHeight + 75, scale: 2, backgroundColor: '#ffffff', useCORS: true,
+        height: this.divElement!.scrollHeight + 75, scale: 2, backgroundColor: '#ffffff', useCORS: true, allowTaint: true,
         ignoreElements: (element) => {
           return element.classList.contains('card-button');
         },
@@ -246,7 +246,7 @@ for (let i = 0; i < firstBetsCopy.length - 1; i++) {
           date.style.textAlign = 'center';
           date.innerText = 'Aposta da semana de ' + dateString;
 
-          // add also the user name
+          // add also the username
           const user = document.createElement('h3');
           user.style.textAlign = 'center';
           user.innerText = 'por: ' + localStorage.getItem('name');
@@ -260,14 +260,14 @@ for (let i = 0; i < firstBetsCopy.length - 1; i++) {
     viewport!.setAttribute('content', 'width=device-width, initial-scale=1');
 
     promise.then((blob) => {
-      blob.toBlob((blob_) => {
+      // blob.toBlob((blob_) => {
         const link = document.createElement('a');
-        // link.href = blob.toDataURL();
-        link.href = window.URL.createObjectURL(blob_!);
+        link.href = blob.toDataURL();
+        // link.href = window.URL.createObjectURL(blob_!);
         link.download = 'aposta_' + dateString.replaceAll('\/', '-') + '.png';
         link.click();
       });
-    });
+    // });
   }
 
 
