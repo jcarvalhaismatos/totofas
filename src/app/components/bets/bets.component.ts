@@ -15,6 +15,9 @@ export class BetsComponent {
   selectedRow: any = {
     userId: Number(localStorage.getItem('id')),
   };
+
+  public totalPenalty: number = 0;
+
   constructor(private route: ActivatedRoute) {
   }
 
@@ -29,6 +32,7 @@ export class BetsComponent {
       const user = acc.find((user: any) => user.userId === score.user_id);
       if (user) {
         user.penalty += Number(score.penalty);
+        this.totalPenalty += Number(score.penalty);
         // user.scoreTotal += score.best_score;
         // user.super14Count +=  (score.guessed_super ? 1 : 0);
         // user.gameCount += 1;
@@ -41,6 +45,7 @@ export class BetsComponent {
           // super14Count: score.guessed_super ? 1 : 0,
           // gameCount: 1
         });
+        this.totalPenalty += Number(score.penalty);
       }
       return acc;
     }, []);

@@ -130,8 +130,31 @@ export class CardComponent {
       let firstBets = this.card.bets?.filter(bet => bet.bet_batch === 1);
       firstBets!.sort((a, b) => a.match_number! - b.match_number!);
 
+      // the pair match_number and bet_batch is unique
+      let firstBetsCopy = firstBets!.slice();
+for (let i = 0; i < firstBetsCopy.length - 1; i++) {
+        if (firstBetsCopy[i].match_number === firstBetsCopy[i + 1].match_number) {
+          firstBetsCopy.splice(i, 1);
+        }
+      }
+      firstBets = firstBetsCopy;
+
+
+
       let secondBets = this.card.bets?.filter(bet => bet.bet_batch === 2);
       secondBets!.sort((a, b) => a.match_number! - b.match_number!);
+
+      // the pair match_number and bet_batch is unique
+      let secondBetsCopy = secondBets!.slice();
+      for (let i = 0; i < secondBetsCopy.length - 1; i++) {
+        if (secondBetsCopy[i].match_number === secondBetsCopy[i + 1].match_number) {
+          secondBetsCopy.splice(i, 1);
+        }
+      }
+      secondBets = secondBetsCopy;
+
+      console.log(firstBets);
+      console.log(secondBets);
 
       for (const match of this.card.matches!.slice(0, this.card.matches!.length - 1)) {
         //   add a pair match.number, bet option to firstBet and secondBet
@@ -230,24 +253,20 @@ export class CardComponent {
           user.style.fontWeight = '380';
 
           element.insertBefore(user, element.firstChild);
-
           element.insertBefore(date, element.firstChild);
-
         },
 
       });
-
-    // const viewport = document.querySelector('meta[name=viewport]');
     viewport!.setAttribute('content', 'width=device-width, initial-scale=1');
 
     promise.then((blob) => {
-
-
-
-      const link = document.createElement('a');
-      link.href = blob.toDataURL();
-      link.download = 'aposta_'+ dateString.replaceAll('\/', '-')  +'.png';
-      link.click();
+      blob.toBlob((blob_) => {
+        const link = document.createElement('a');
+        // link.href = blob.toDataURL();
+        link.href = window.URL.createObjectURL(blob_!);
+        link.download = 'aposta_' + dateString.replaceAll('\/', '-') + '.png';
+        link.click();
+      });
     });
   }
 

@@ -83,7 +83,6 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
         }),
         ProgressSpinnerModule,
         FontAwesomeModule,
-        TabViewModule
     ],
   providers: [],
   bootstrap: [AppComponent]
