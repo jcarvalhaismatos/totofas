@@ -234,13 +234,7 @@ for (let i = 0; i < firstBetsCopy.length - 1; i++) {
         ignoreElements: (element) => {
           return element.classList.contains('card-button');
         },
-
-        // windowWidth: '1200px',
-        // windowWidth: 120000,
-        // windowHeight: 4720,
         onclone: (document, element) => {
-        // change the viewport
-
         //   add the card date at the top has a h1
           const date = document.createElement('h1');
           date.style.textAlign = 'center';
@@ -259,14 +253,17 @@ for (let i = 0; i < firstBetsCopy.length - 1; i++) {
       });
     viewport!.setAttribute('content', 'width=device-width, initial-scale=1');
 
-    promise.then((blob) => {
-      // blob.toBlob((blob_) => {
+    promise.then((canvas) => {
+      setTimeout(() => {
+      // canvas.toBlob((canvas_) => {
         const link = document.createElement('a');
-        link.href = blob.toDataURL();
-        // link.href = window.URL.createObjectURL(blob_!);
+        link.href = canvas.toDataURL();
+        // link.href = window.URL.createObjectURL(canvas_!);
         link.download = 'aposta_' + dateString.replaceAll('\/', '-') + '.png';
         link.click();
-      });
+      }, 1200);
+    }
+    );
     // });
   }
 
@@ -278,61 +275,5 @@ for (let i = 0; i < firstBetsCopy.length - 1; i++) {
       this.firstBet.controls.at(match.number! - 1)!.setValue('HOME');
       this.secondBet.controls.at(match.number! - 1)!.setValue('AWAY');
     }
-  }
-
-  shareImageToWhatsApp() {
-    const dateString = new Date(this.card.start_date!.toString()).toLocaleDateString();
-    const viewport = document.querySelector('meta[name=viewport]');
-    viewport!.setAttribute('content', 'width=1400, initial-scale=1');
-    const promise = html2canvas(this.divElement!,
-      {scrollX: 0, scrollY: -window.scrollY, width: this.divElement!.scrollWidth,
-        height: this.divElement!.scrollHeight + 75, scale: 2, backgroundColor: '#ffffff', useCORS: true,
-        ignoreElements: (element) => {
-          return element.classList.contains('card-button');
-        },
-
-        // windowWidth: '1200px',
-        // windowWidth: 120000,
-        // windowHeight: 4720,
-        onclone: (document, element) => {
-          // change the viewport
-
-          //   add the card date at the top has a h1
-          const date = document.createElement('h1');
-          date.style.textAlign = 'center';
-          date.innerText = 'Aposta da semana de ' + dateString;
-
-          // add also the user name
-          const user = document.createElement('h3');
-          user.style.textAlign = 'center';
-          user.innerText = 'por: ' + localStorage.getItem('name');
-          user.style.fontWeight = '380';
-
-          element.insertBefore(user, element.firstChild);
-          element.insertBefore(date, element.firstChild);
-        },
-
-      });
-
-    // const viewport = document.querySelector('meta[name=viewport]');
-    viewport!.setAttribute('content', 'width=device-width, initial-scale=1');
-
-    promise.then((blob) => {
-
-      // const link = document.createElement('a');
-      // link.href = blob.toDataURL();
-      // link.download = 'aposta_'+ dateString.replaceAll('\/', '-')  +'.png';
-      // link.click();
-
-      //   share to whatsapp
-      const whatsappLink = 'whatsapp://send?text=Olá! Aqui está a minha aposta para a semana de ' + dateString + ':\n' +
-        'https://totobola.herokuapp.com/totobola/cards/' + this.card.id;
-
-      const wl = "https://wa.me/?text=Check%20out%20this%20image:%20[" + blob.toDataURL() + "]"
-
-      window.open(wl, '_blank');
-
-
-    });
   }
 }
