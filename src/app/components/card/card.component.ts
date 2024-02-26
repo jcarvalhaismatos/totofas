@@ -277,15 +277,17 @@ for (let i = 0; i < firstBetsCopy.length - 1; i++) {
     console.log(wrapper);
     document.querySelector('body')!.appendChild(wrapper);
 
-    htmlToImage.toJpeg(wrapper , { quality: 0.95, filter: filter, backgroundColor: '#ffffff'})
+    htmlToImage.toJpeg(wrapper , { quality: 0.95, filter: filter, backgroundColor: '#ffffff', width: wrapper.scrollWidth, height: wrapper.scrollHeight + 75})
       .then(function (dataUrl) {
+        viewport!.setAttribute('content', 'width=device-width, initial-scale=1');
         const link = document.createElement('a');
         link.download = 'aposta_' + dateString.replaceAll('\/', '-') + '.jpg';
         link.href = dataUrl;
         link.click();
+
         wrapper.remove();
       });
-    viewport!.setAttribute('content', 'width=device-width, initial-scale=1');
+    // viewport!.setAttribute('content', 'width=device-width, initial-scale=1');
 
     //remove wrapper
 
