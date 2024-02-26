@@ -9,6 +9,8 @@ import {Router} from "@angular/router";
 import { Pipe, PipeTransform } from '@angular/core';
 import html2canvas, {Options} from "html2canvas";
 import { DateTime } from 'luxon';
+import * as htmlToImage from 'html-to-image';
+import { toPng, toJpeg, toBlob, toPixelData, toSvg } from 'html-to-image';
 
 
 
@@ -228,43 +230,74 @@ for (let i = 0; i < firstBetsCopy.length - 1; i++) {
     const dateString = new Date(this.card.start_date!.toString()).toLocaleDateString();
     const viewport = document.querySelector('meta[name=viewport]');
     viewport!.setAttribute('content', 'width=1400, initial-scale=1');
-    const promise = html2canvas(this.divElement!,
-      {scrollX: 0, scrollY: -window.scrollY, width: this.divElement!.scrollWidth,
-        height: this.divElement!.scrollHeight + 75, scale: 2, backgroundColor: '#ffffff', useCORS: true, allowTaint: true,
-        ignoreElements: (element) => {
-          return element.classList.contains('card-button');
-        },
-        onclone: (document, element) => {
-        //   add the card date at the top has a h1
-          const date = document.createElement('h1');
-          date.style.textAlign = 'center';
-          date.innerText = 'Aposta da semana de ' + dateString;
+    // const promise = html2canvas(this.divElement!,
+    //   {scrollX: 0, scrollY: -window.scrollY, width: this.divElement!.scrollWidth,
+    //     height: this.divElement!.scrollHeight + 75, scale: 2, backgroundColor: '#ffffff', useCORS: true, allowTaint: true,
+    //     ignoreElements: (element) => {
+    //       return element.classList.contains('card-button');
+    //     },
+    //     onclone: (document, element) => {
+    //     //   add the card date at the top has a h1
+    //       const date = document.createElement('h1');
+    //       date.style.textAlign = 'center';
+    //       date.innerText = 'Aposta da semana de ' + dateString;
+    //
+    //       // add also the username
+    //       const user = document.createElement('h3');
+    //       user.style.textAlign = 'center';
+    //       user.innerText = 'por: ' + localStorage.getItem('name');
+    //       user.style.fontWeight = '380';
+    //
+    //       element.insertBefore(user, element.firstChild);
+    //       element.insertBefore(date, element.firstChild);
+    //     },
+    //
+    //   });
+    const filter = (node: HTMLElement) => {
+      const exclusionClasses = ['card-button'];
+      return !exclusionClasses.some((classname) => node.classList?.contains(classname));
+    }
 
-          // add also the username
-          const user = document.createElement('h3');
-          user.style.textAlign = 'center';
-          user.innerText = 'por: ' + localStorage.getItem('name');
-          user.style.fontWeight = '380';
+    //clone this.divEelemnt and add the date and the username
+    const clone = this.divElement!.cloneNode(true);
+    const date = document.createElement('h1');
+    date.style.textAlign = 'center';
+    date.innerText = 'Aposta da semana de ' + dateString;
 
-          element.insertBefore(user, element.firstChild);
-          element.insertBefore(date, element.firstChild);
-        },
+    // add also the username
+    const user = document.createElement('h3');
+    user.style.textAlign = 'center';
+    user.innerText = 'por: ' + localStorage.getItem('name');
+    user.style.fontWeight = '380';
+    clone.insertBefore(user, clone.firstChild);
+    clone.insertBefore(date, clone.firstChild);
+    // create a div htmlelement and add the node
+    const wrapper = document.createElement('div');
+    wrapper.appendChild(clone);
+    console.log(wrapper);
+    document.querySelector('body')!.appendChild(wrapper);
 
+    htmlToImage.toJpeg(wrapper , { quality: 0.95, filter: filter, backgroundColor: '#ffffff'})
+      .then(function (dataUrl) {
+        const link = document.createElement('a');
+        link.download = 'aposta_' + dateString.replaceAll('\/', '-') + '.jpg';
+        link.href = dataUrl;
+        link.click();
+        wrapper.remove();
       });
     viewport!.setAttribute('content', 'width=device-width, initial-scale=1');
 
-    promise.then((canvas) => {
-      setTimeout(() => {
-      // canvas.toBlob((canvas_) => {
-        const link = document.createElement('a');
-        link.href = canvas.toDataURL();
-        // link.href = window.URL.createObjectURL(canvas_!);
-        link.download = 'aposta_' + dateString.replaceAll('\/', '-') + '.png';
-        link.click();
-      }, 1200);
-    }
-    );
-    // });
+    //remove wrapper
+
+    // promise.then((canvas) => {
+    //   setTimeout(() => {
+    //     const link = document.createElement('a');
+    //     link.href = canvas.toDataURL();
+    //     link.download = 'aposta_' + dateString.replaceAll('\/', '-') + '.png';
+    //     link.click();
+    //   }, 1200);
+    // }
+    // );
   }
 
 

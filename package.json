@@ -26,6 +26,7 @@
     "@ng-bootstrap/ng-bootstrap": "^15.1.0",
     "@popperjs/core": "^2.11.6",
     "bootstrap": "^5.2.3",
+    "html-to-image": "^1.11.11",
     "html2canvas": "^1.4.1",
     "luxon": "^3.4.4",
     "primeicons": "^6.0.1",
