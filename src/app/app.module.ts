@@ -36,6 +36,7 @@ import {
 import { ServiceWorkerModule } from '@angular/service-worker';
 import {ProgressSpinnerModule} from "primeng/progressspinner";
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import {NgOptimizedImage} from "@angular/common";
 
 
 @NgModule({
@@ -83,6 +84,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
         }),
         ProgressSpinnerModule,
         FontAwesomeModule,
+        NgOptimizedImage,
     ],
   providers: [],
   bootstrap: [AppComponent]

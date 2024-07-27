@@ -79,4 +79,41 @@ export class TotobolaService {
       withCredentials: true
     });
   }
+
+  downloadExcel(cardId: number) {
+    return this.http.get(`${backendbaseURL}/cards/${cardId}/download`, {
+      headers: {
+        'Authorization': 'Token ' + localStorage.getItem('token')
+      },
+      withCredentials: true,
+      responseType: 'blob'
+    });
+  }
+
+  deleteBet(cardId: number, userId: any) {
+    return this.http.delete(`${backendbaseURL}/cards/${cardId}/bets/${userId}`, {
+      headers: {
+        'Authorization': 'Token ' + localStorage.getItem('token')
+      },
+      withCredentials: true
+    });
+  }
+
+  deleteLatestBets(userId: number) {
+    return this.http.delete(`${backendbaseURL}/users/${userId}/delete-latest-bets`, {
+      headers: {
+        'Authorization': 'Token ' + localStorage.getItem('token')
+      },
+      withCredentials: true
+    });
+  }
+
+  getUsersWithValidBets() {
+    return this.http.get<any[]>(`${backendbaseURL}/users-with-valid-bets`, {
+      headers: {
+        'Authorization': 'Token ' + localStorage.getItem('token')
+      },
+      withCredentials: true
+    });
+  }
 }

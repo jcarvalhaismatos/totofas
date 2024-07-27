@@ -27,6 +27,7 @@ export class AppComponent {
     localStorage.removeItem('email');
     localStorage.removeItem('name');
     localStorage.removeItem('token');
+    localStorage.removeItem('staff');
     this.router.navigate(['/login']);
   }
   isLoggedIn(): boolean {

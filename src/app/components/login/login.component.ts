@@ -43,6 +43,7 @@ export class LoginComponent implements OnInit {
           localStorage.setItem('email', response.email);
           localStorage.setItem('name', response.name);
           localStorage.setItem('token', response.token);
+          localStorage.setItem('staff', response.staff);
           if (response.roles) {
             localStorage.setItem('roles', JSON.stringify(response.roles));
           }

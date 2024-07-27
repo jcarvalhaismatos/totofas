@@ -1,33 +1,49 @@
-<h2>Tabela de liderança do{{cards.length > 1 ? 's' : ''}} último{{cards.length > 1 ? 's' : ''}}  {{cards.length > 1 ? cards.length : ''}} jogo{{cards.length > 1 ? 's' : ''}}</h2>
+<p-confirmPopup></p-confirmPopup>
+
+<h2>Tabela de liderança do{{ cards.length > 1 ? 's' : '' }}
+  último{{ cards.length > 1 ? 's' : '' }}  {{ cards.length > 1 ? cards.length : '' }}
+  jogo{{ cards.length > 1 ? 's' : '' }}</h2>
 <div class="container">
 
-  <p-table  sortField="penalty" [sortOrder]="1" [value]="leaderboard" [scrollable]="true" class="p-datatable-sm" styleClass="p-datatable-striped" scrollWidth="1000px" scrollHeight="400px">
+  <p-table sortField="penalty" [sortOrder]="1" [value]="leaderboard" [scrollable]="true" class="p-datatable-sm"
+           styleClass="p-datatable-striped" scrollWidth="1000px" scrollHeight="400px">
     <ng-template pTemplate="header">
       <tr>
-        <th class="text-center" pSortableColumn="userName" style="width:20%">Nome<p-sortIcon field="userName"></p-sortIcon></th>
-<!--        <th class="text-center" pSortableColumn="scoreTotal" style="width:20%">Pontuação<p-sortIcon field="scoreTotal"></p-sortIcon></th>-->
-<!--        <th class="text-center" pSortableColumn="super14Count" style="width:20%">Super 14<p-sortIcon field="super14Count"></p-sortIcon></th>-->
-<!--        <th class="text-center" pSortableColumn="gameCount" style="width:20%">Jogos feitos<p-sortIcon field="gameCount"></p-sortIcon></th>-->
-        <th class="text-center" pSortableColumn="penalty" style="width:20%">Multa<p-sortIcon field="penalty"></p-sortIcon></th>
+        <th class="text-center" pSortableColumn="userName" style="width:20%">Nome
+          <p-sortIcon field="userName"></p-sortIcon>
+        </th>
+        <!--        <th class="text-center" pSortableColumn="scoreTotal" style="width:20%">Pontuação<p-sortIcon field="scoreTotal"></p-sortIcon></th>-->
+        <!--        <th class="text-center" pSortableColumn="super14Count" style="width:20%">Super 14<p-sortIcon field="super14Count"></p-sortIcon></th>-->
+        <!--        <th class="text-center" pSortableColumn="gameCount" style="width:20%">Jogos feitos<p-sortIcon field="gameCount"></p-sortIcon></th>-->
+        <th class="text-center" pSortableColumn="penalty" style="width:20%">Multa
+          <p-sortIcon field="penalty"></p-sortIcon>
+        </th>
       </tr>
     </ng-template>
     <ng-template pTemplate="body" let-score>
       <tr [class]="{'p-highlight' : score.userId === getUserId()}">
-        <td [class]="{'fw-bold' : score.userId === getUserId(), 'text-center': true}">{{score.userName}}</td>
-        <td class="text-center">{{score.penalty | currency: "EUR": "" }}</td>
-<!--        <td class="text-center">{{score.scoreTotal}}</td>-->
-<!--        <td class="text-center">{{score.super14Count}}</td>-->
-<!--        <td class="text-center">{{score.gameCount}}</td>-->
+        <td class="" [class]="{'fw-bold' : score.userId === getUserId(), 'text-center': true}">
+          {{ score.userName }}
+          <!--          if staff, add a x icon to delete bets-->
+          <button *ngIf="isStaff && score.validBetsOnLatestCard" class="m-2" role="button" (click)="deleteLatestBet($event, score.userId)">
+<!--            <p class="save-bet-text m-0 me-2">Apagar próxima aposta </p>-->
+            <i class="pi pi-trash"></i>
+          </button>
+        </td>
+        <td class="text-center">{{ score.penalty | currency: "EUR": "" }}</td>
+        <!--        <td class="text-center">{{score.scoreTotal}}</td>-->
+        <!--        <td class="text-center">{{score.super14Count}}</td>-->
+        <!--        <td class="text-center">{{score.gameCount}}</td>-->
 
       </tr>
     </ng-template>
-<!--    add the total of the score.penalty-->
-<!--    <ng-template pTemplate="footer">-->
-<!--      <tr>-->
-<!--        <td class="text-center fw-bold">Total</td>-->
-<!--        <td class="text-center fw-bold">{{totalPenalty | currency: "EUR": ""}}</td>-->
-<!--      </tr>-->
-<!--    </ng-template>-->
+    <!--    add the total of the score.penalty-->
+    <!--    <ng-template pTemplate="footer">-->
+    <!--      <tr>-->
+    <!--        <td class="text-center fw-bold">Total</td>-->
+    <!--        <td class="text-center fw-bold">{{totalPenalty | currency: "EUR": ""}}</td>-->
+    <!--      </tr>-->
+    <!--    </ng-template>-->
   </p-table>
 </div>
 
@@ -35,33 +51,56 @@
 
 
 <div *ngFor="let card of cards, let last = last">
-  <h3 class="px-6">Cartão da semana de {{card.start_date | date : "dd/MM/yyyy"}}</h3>
+  <h3 class="px-6">Cartão da semana de {{ card.start_date | date : "dd/MM/yyyy" }}</h3>
   <app-card [editable]="false" [card]="card"></app-card>
 
   <div class="container">
-  <p-accordion class="weekly-table" *ngIf="cardResultsAvailable(card.id)">
-    <p-accordionTab header="Resultados globais">
-      <p-table sortField="best_score" [sortOrder]="-1" [value]="getCardScores(card.id)" [scrollable]="true" styleClass="p-datatable-striped" class="p-datatable-sm">
-        <ng-template pTemplate="header">
-          <tr>
-            <th class="text-center" pSortableColumn="user_name" style="width:20%">Nome<p-sortIcon field="user_name"></p-sortIcon></th>
-            <th class="text-center" pSortableColumn="best_score" style="width:20%">Pontuação<p-sortIcon field="best_score"></p-sortIcon></th>
-            <th class="text-center" pSortableColumn="guessed_super" style="width:20%">Super 14<p-sortIcon field="guessed_super"></p-sortIcon></th>
-            <th class="text-center" pSortableColumn="penalty" style="width:20%">Multa<p-sortIcon field="penalty"></p-sortIcon></th>
-          </tr>
-        </ng-template>
-        <ng-template pTemplate="body" let-score>
-          <tr [class]="{'p-highlight' : score.user_id === getUserId()}">
-            <td [class]="{'fw-bold' : score.user_id === getUserId(), 'text-center': true}">{{score.user_name}}</td>
-            <td class="text-center">{{score.placed_bet ? score.best_score : '-'}}</td>
-            <td class="text-center"><i *ngIf="score.placed_bet" class="{{score.guessed_super ? 'pi pi-check' : 'pi pi-times'}}"></i>{{!score.placed_bet ? '-' : ''}}</td>
-            <td class="text-center">{{score.penalty | currency: "EUR": ""}}</td>
+    <p-accordion class="weekly-table" *ngIf="cardResultsAvailable(card.id)">
+      <p-accordionTab header="Resultados globais">
+        <button *ngIf="isStaff" class="m-1 mb-2 d-flex flex-row align-items-center" role="button" (click)="downloadExcel(card.id)">
+            <p class="save-bet-text m-0 me-2">Transferir folha </p>
+            <i class="pi pi-file-excel"></i>
+        </button>
+        <p-table sortField="best_score" [sortOrder]="-1" [value]="getCardScores(card.id)" [scrollable]="true"
+                 styleClass="p-datatable-striped" class="p-datatable-sm">
+          <ng-template pTemplate="header">
+            <tr>
+              <th class="text-center" pSortableColumn="user_name" style="width:20%">Nome
+                <p-sortIcon field="user_name"></p-sortIcon>
+              </th>
+              <th class="text-center" pSortableColumn="best_score" style="width:20%">Pontuação
+                <p-sortIcon field="best_score"></p-sortIcon>
+              </th>
+              <th class="text-center" pSortableColumn="guessed_super" style="width:20%">Super 14
+                <p-sortIcon field="guessed_super"></p-sortIcon>
+              </th>
+              <th class="text-center" pSortableColumn="penalty" style="width:20%">Multa
+                <p-sortIcon field="penalty"></p-sortIcon>
+              </th>
+              <th *ngIf="isStaff" class="text-center" pSortableColumn="game_count" style="width:20%">Apagar
+              </th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-score>
+            <tr [class]="{'p-highlight' : score.user_id === getUserId()}">
+              <td [class]="{'fw-bold' : score.user_id === getUserId(), 'text-center': true}">{{ score.user_name }}</td>
+              <td class="text-center">{{ score.placed_bet ? score.best_score : '-' }}</td>
+              <td class="text-center"><i *ngIf="score.placed_bet"
+                                         class="{{score.guessed_super ? 'pi pi-check' : 'pi pi-times'}}"></i>{{ !score.placed_bet ? '-' : '' }}
+              </td>
+              <td class="text-center">{{ score.penalty | currency: "EUR": "" }}</td>
+              <td *ngIf="isStaff" class="text-center">
+                <button  *ngIf="score.placed_bet" role="button" (click)="deleteBet($event, card.id, score.user_id)">
+<!--                  <p class="save-bet-text m-0 me-2">Apagar</p>-->
+                  <i class="pi pi-trash"></i>
+                </button>
 
-          </tr>
-        </ng-template>
-      </p-table>
-    </p-accordionTab>
-  </p-accordion>
+            </tr>
+          </ng-template>
+        </p-table>
+
+      </p-accordionTab>
+    </p-accordion>
     <p class="no-results" *ngIf="!cardResultsAvailable(card.id)">Ainda não existem resultados</p>
   </div>
   <p-divider *ngIf="!last"></p-divider>

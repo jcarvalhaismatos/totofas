@@ -16,11 +16,14 @@ import {PasswordResetComponent} from "./components/password-reset/password-reset
 import {
   PasswordResetConfirmationComponent
 } from "./components/password-reset-confirmation/password-reset-confirmation.component";
+import {UsersWithValidBetsResolver} from "./services/usersWithValidBets.resolver";
 
 
 const routes: Routes = [
   { path: 'home', component: HomeComponent, resolve: {currentCard: CardResolver},  canActivate: [loggedIn] },
-  { path: 'cards', component: BetsComponent, resolve: {cards: AllCardsResolver, scores: ScoresResolver},  canActivate: [loggedIn] },
+  { path: 'cards', component: BetsComponent, resolve: {cards: AllCardsResolver, scores: ScoresResolver,
+    usersWithValidBets: UsersWithValidBetsResolver},
+    canActivate: [loggedIn] },
   { path: 'cards/:cardId/bet/:userId', component: CardPageComponent, resolve: {card: CardResolver}, canActivate: [loggedIn] },
   { path: 'login', component: LoginComponent, canActivate: [notLoggedIn] },
   { path: 'register', component: RegisterComponent, canActivate: [notLoggedIn] },

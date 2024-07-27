@@ -77,7 +77,7 @@ export class CardComponent {
     this.card.matches!.sort((a, b) => a.number! - b.number!);
     this.lastMatch = this.card.matches![this.card.matches!.length - 1];
     this.card.results_available! = this.card.matches!.some(match => match.winner !== null);
-    console.log(this.card)
+    // console.log(this.card)
 
     // this.card.results_available! = true;
 
@@ -103,15 +103,11 @@ export class CardComponent {
 
     // create a luxon date
     const luxonEndDate = DateTime.fromJSDate(endDate);
-    console.log('Luxon end date: ', luxonEndDate.toString())
+    // console.log('Luxon end date: ', luxonEndDate.toString())
 
     // console.log('Card end date: ', endDate)
     const lisbonTime = DateTime.local().setZone('Europe/Lisbon');
-    console.log('Lisbon time: ', lisbonTime.toString())
-
-
-
-
+    // console.log('Lisbon time: ', lisbonTime.toString())
 
     let validDate = lisbonTime < luxonEndDate;
 
@@ -155,8 +151,8 @@ for (let i = 0; i < firstBetsCopy.length - 1; i++) {
       }
       secondBets = secondBetsCopy;
 
-      console.log(firstBets);
-      console.log(secondBets);
+      // console.log(firstBets);
+      // console.log(secondBets);
 
       for (const match of this.card.matches!.slice(0, this.card.matches!.length - 1)) {
         //   add a pair match.number, bet option to firstBet and secondBet
@@ -274,7 +270,7 @@ for (let i = 0; i < firstBetsCopy.length - 1; i++) {
     // create a div htmlelement and add the node
     const wrapper = document.createElement('div');
     wrapper.appendChild(clone);
-    console.log(wrapper);
+    // console.log(wrapper);
     document.querySelector('body')!.appendChild(wrapper);
 
     htmlToImage.toJpeg(wrapper , { quality: 0.95, filter: filter, backgroundColor: '#ffffff', width: wrapper.scrollWidth, height: wrapper.scrollHeight + 75})
