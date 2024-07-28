@@ -44,6 +44,7 @@ export class CardComponent {
   public submittable: boolean = false;
   private results: string[] = [];
   public divElement: HTMLDivElement | null = null;
+  public cardAvailable: boolean = true;
 
   public tooltipOptions: TooltipOptions = {
     tooltipPosition: 'right',
@@ -74,6 +75,11 @@ export class CardComponent {
   }
 
   ngOnInit(): void {
+    console.log(this.card);
+    if (!this.card || !this.card.matches || this.card.matches!.length === 0) {
+      this.cardAvailable = false;
+      return;
+    }
     this.card.matches!.sort((a, b) => a.number! - b.number!);
     this.lastMatch = this.card.matches![this.card.matches!.length - 1];
     this.card.results_available! = this.card.matches!.some(match => match.winner !== null);
@@ -165,6 +171,9 @@ for (let i = 0; i < firstBetsCopy.length - 1; i++) {
 
   ngAfterViewInit() {
     // console.log(this.results);
+    if (!this.cardAvailable) {
+      return;
+    }
     this.divElement = this.cardContainer.nativeElement;
 
     for (let i = 0; i < this.results.length; i++) {
