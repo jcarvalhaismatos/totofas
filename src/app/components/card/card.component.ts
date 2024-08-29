@@ -1,16 +1,12 @@
-import {AfterViewInit, Component, ElementRef, Input, ViewChild} from '@angular/core';
+import {Component, ElementRef, Input, ViewChild} from '@angular/core';
 import {TotobolaService} from "../../services/totobola.service";
 import {Card} from "../../models/card.model";
-import {Match, Winner} from "../../models/match.model";
+import {Match} from "../../models/match.model";
 import {ConfirmationService, MessageService, TooltipOptions} from "primeng/api";
-import {CardResolver} from "../../services/card.resolver";
-import {Form, FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
-import {Router} from "@angular/router";
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
 import { Pipe, PipeTransform } from '@angular/core';
-import html2canvas, {Options} from "html2canvas";
 import { DateTime } from 'luxon';
 import * as htmlToImage from 'html-to-image';
-import { toPng, toJpeg, toBlob, toPixelData, toSvg } from 'html-to-image';
 
 
 
@@ -70,7 +66,7 @@ export class CardComponent {
     positionLeft: 3,
   }
   constructor(private totobolaService: TotobolaService, private confirmationService: ConfirmationService, private formBuilder: FormBuilder,
-              private messageService: MessageService, private router: Router) {
+              private messageService: MessageService) {
 
   }
 
@@ -94,28 +90,32 @@ export class CardComponent {
         this.results.push(match.winner! ?? 'NULL');
       }
     }
-    // get the current datetime in Portugal
-
-    const portugalTimezone = new Date().toLocaleString("en-US", {timeZone: "Europe/Madrid"});
-    // console.log(portugalTimezone)
 
 
-    // new Date()
-    const startDayOfWeek = new Date(this.card.start_date?.toString()!)?.getDay();
+    // console.log(this.card)
+    console.log('this.card.start_date: ', this.card.start_date)
+
+    const startDate = DateTime.fromISO(this.card.start_date!.toString(), {zone: 'Europe/Lisbon'});
+    console.log('startDate: ', startDate.toString());
+    console.log('startDate.weekday: ', startDate.weekday);
     let endDate;
-    endDate = new Date(new Date(this.card.start_date?.toString()!)?.getTime() + (6 - startDayOfWeek ) * 24 * 60 * 60 * 1000);
-    endDate.setHours(14);
-    endDate.setMinutes(0);
+    // add ?? days and 14 hours to the start date
+    // days To add is so that the end date is on a saturday
+    const daysToAdd = 6 - (startDate.weekday % 7);
+    endDate = DateTime.fromISO(this.card.start_date!.toString(), {zone: 'Europe/Lisbon'}).plus({days: daysToAdd, hours: 14});
 
-    // create a luxon date
-    const luxonEndDate = DateTime.fromJSDate(endDate);
-    // console.log('Luxon end date: ', luxonEndDate.toString())
+    console.log('Luxon end date: ', endDate.toString())
 
     // console.log('Card end date: ', endDate)
     const lisbonTime = DateTime.local().setZone('Europe/Lisbon');
-    // console.log('Lisbon time: ', lisbonTime.toString())
+    console.log('Lisbon time: ', lisbonTime.toString())
 
-    let validDate = lisbonTime < luxonEndDate;
+    let validDate = lisbonTime < endDate;
+    console.log('validDate: ', validDate)
+
+    // log the now date
+    const now = DateTime.local();
+    console.log('now: ', now.toString());
 
     this.submittable = !this.card.placed_bet! && validDate && !this.card.results_available && this.editable;
     this.betForm = this.formBuilder.group({
