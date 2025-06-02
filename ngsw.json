@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1724942435905,
+  "timestamp": 1748862575732,
   "index": "/totofas/index.html",
   "assetGroups": [
     {
@@ -13,7 +13,7 @@
       "urls": [
         "/totofas/favicon.ico",
         "/totofas/index.html",
-        "/totofas/main.8d9a180f89fa8d8c.js",
+        "/totofas/main.2ef9b1fef74e63ca.js",
         "/totofas/manifest.webmanifest",
         "/totofas/polyfills.008a4abf0a45bac7.js",
         "/totofas/primeng-theme.f212cb5e978a4cd2.css",
@@ -31,6 +31,7 @@
       },
       "urls": [
         "/totofas/assets/bola.png",
+        "/totofas/assets/fimEpoca2425.jpeg",
         "/totofas/assets/icons/icon-128x128.png",
         "/totofas/assets/icons/icon-144x144.png",
         "/totofas/assets/icons/icon-152x152.png",
@@ -53,6 +54,7 @@
   "dataGroups": [],
   "hashTable": {
     "/totofas/assets/bola.png": "d7491dd2bc3826d0bf03421d547dc065e8114390",
+    "/totofas/assets/fimEpoca2425.jpeg": "be30221cea6fd9006660a68f4a147f89b5993fda",
     "/totofas/assets/icons/icon-128x128.png": "3f4f5e70a146b74b8524af5c745869ef4ab64dc7",
     "/totofas/assets/icons/icon-144x144.png": "0cd46cc40f2cc13629b7c0047b3a716a863cb097",
     "/totofas/assets/icons/icon-152x152.png": "2901e540f23d27fc1472a6611a25622fbe29977e",
@@ -65,8 +67,8 @@
     "/totofas/color.dae87a04d07ca92b.png": "ff4c4bcb2207891b292f544edb4da9d2df5d45cf",
     "/totofas/favicon.ico": "d60995ff5bfd05198fd07b8c1dff15411b92c343",
     "/totofas/hue.8b1818380241e6ac.png": "f81ae627637a684614aa726e206c73ce099a01fd",
-    "/totofas/index.html": "17497e4e6c5980f5b2e6d4d8c984295883999763",
-    "/totofas/main.8d9a180f89fa8d8c.js": "edc0f742c3e1a05557719e11566119640f518bee",
+    "/totofas/index.html": "34f96018ffa96c5ce4613383c4735d2859e21b83",
+    "/totofas/main.2ef9b1fef74e63ca.js": "892538b98ff0043a2d5d06e89e64a4799d1badd5",
     "/totofas/manifest.webmanifest": "5453842291abb1bea428f3b07a0ea1203746397f",
     "/totofas/polyfills.008a4abf0a45bac7.js": "c57dbdfc1715eb7eb125a38a4959d1c345ab350a",
     "/totofas/primeicons.0112589c5695a9ed.ttf": "ceeb46d594fde5cc507cdf8b70e38e78fe47653c",
