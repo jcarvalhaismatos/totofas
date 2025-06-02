@@ -32,9 +32,16 @@ h4 {
 }
 
 .end-message img {
-  width: 95px;
-  height: 95px;
+  width: auto;
+  height: 70vh;
+}
 
+/*if its a phone limit the height instead of the width*/
+@media (max-width: 576px) {
+  .end-message img {
+    height: auto;
+    width: 90vw;
+  }
 }
 
 .final-message {
