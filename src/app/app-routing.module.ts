@@ -17,6 +17,7 @@ import {
   PasswordResetConfirmationComponent
 } from "./components/password-reset-confirmation/password-reset-confirmation.component";
 import {UsersWithValidBetsResolver} from "./services/usersWithValidBets.resolver";
+import {ApostaComponent} from "./components/aposta/aposta.component";
 
 
 const routes: Routes = [
@@ -25,6 +26,7 @@ const routes: Routes = [
     usersWithValidBets: UsersWithValidBetsResolver},
     canActivate: [loggedIn] },
   { path: 'cards/:cardId/bet/:userId', component: CardPageComponent, resolve: {card: CardResolver}, canActivate: [loggedIn] },
+  { path: 'aposta', component: ApostaComponent, canActivate: [loggedIn] },
   { path: 'login', component: LoginComponent, canActivate: [notLoggedIn] },
   { path: 'register', component: RegisterComponent, canActivate: [notLoggedIn] },
   { path: 'password-reset', component: PasswordResetComponent, canActivate: [notLoggedIn] },

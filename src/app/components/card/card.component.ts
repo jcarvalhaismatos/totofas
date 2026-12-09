@@ -7,6 +7,7 @@ import { FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angu
 import { Pipe, PipeTransform } from '@angular/core';
 import { DateTime } from 'luxon';
 import * as htmlToImage from 'html-to-image';
+import {Router} from "@angular/router";
 
 
 
@@ -66,7 +67,7 @@ export class CardComponent {
     positionLeft: 3,
   }
   constructor(private totobolaService: TotobolaService, private confirmationService: ConfirmationService, private formBuilder: FormBuilder,
-              private messageService: MessageService) {
+              private messageService: MessageService, private router: Router) {
 
   }
 
@@ -305,6 +306,90 @@ for (let i = 0; i < firstBetsCopy.length - 1; i++) {
     //   }, 1200);
     // }
     // );
+  }
+
+  async downloadImageAlternative() {
+    const fileName = this.getImageFileName();
+    try {
+      const dataUrl = await this.createBetImage();
+      const imageBlob = await (await fetch(dataUrl)).blob();
+      const imageFile = new File([imageBlob], fileName, {type: 'image/jpeg'});
+
+      if (navigator.share && navigator.canShare?.({files: [imageFile]})) {
+        await navigator.share({files: [imageFile], title: 'Aposta'});
+        return;
+      }
+
+      const imageUrl = URL.createObjectURL(imageFile);
+      const link = document.createElement('a');
+      link.download = fileName;
+      link.href = imageUrl;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(imageUrl), 1000);
+    } catch (error) {
+      if ((error as DOMException).name !== 'AbortError') {
+        this.messageService.add({severity: 'error', summary: 'Erro ao guardar aposta', detail: 'Por favor, tente novamente.'});
+      }
+    }
+  }
+
+  async openBetImage() {
+    try {
+      const image = await this.createBetImage();
+      await this.router.navigate(['/aposta'], {state: {image}});
+    } catch (error) {
+      this.messageService.add({severity: 'error', summary: 'Erro ao abrir aposta', detail: 'Por favor, tente novamente.'});
+    }
+  }
+
+  private getImageFileName() {
+    const dateString = new Date(this.card.start_date!.toString()).toLocaleDateString();
+    return 'aposta_' + dateString.replaceAll('/', '-') + '.jpg';
+  }
+
+  private async createBetImage(): Promise<string> {
+    const dateString = new Date(this.card.start_date!.toString()).toLocaleDateString();
+    const viewport = document.querySelector('meta[name=viewport]');
+    const originalViewport = viewport?.getAttribute('content');
+    viewport?.setAttribute('content', 'width=1400, initial-scale=1');
+
+    const filter = (node: HTMLElement) => {
+      return !node.classList?.contains('card-button');
+    };
+    const clone = this.divElement!.cloneNode(true) as HTMLElement;
+    clone.style.width = '1400px';
+    clone.style.maxWidth = 'none';
+    const date = document.createElement('h1');
+    date.style.textAlign = 'center';
+    date.innerText = 'Aposta da semana de ' + dateString;
+
+    const user = document.createElement('h3');
+    user.style.textAlign = 'center';
+    user.innerText = 'por: ' + localStorage.getItem('name');
+    user.style.fontWeight = '380';
+    clone.insertBefore(user, clone.firstChild);
+    clone.insertBefore(date, clone.firstChild);
+
+    const wrapper = document.createElement('div');
+    wrapper.style.width = '1400px';
+    wrapper.appendChild(clone);
+    document.body.appendChild(wrapper);
+
+    try {
+      await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      return await htmlToImage.toJpeg(wrapper, {
+        quality: 0.95,
+        filter,
+        backgroundColor: '#ffffff',
+        width: wrapper.scrollWidth,
+        height: wrapper.scrollHeight + 75
+      });
+    } finally {
+      wrapper.remove();
+      if (viewport && originalViewport) {
+        viewport.setAttribute('content', originalViewport);
+      }
+    }
   }
 
 

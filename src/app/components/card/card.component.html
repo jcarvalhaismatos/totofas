@@ -96,10 +96,20 @@
       </div>
       <div *ngIf="card.placed_bet && !card.results_available && !differentUserPage" class="card-button">
 <!--      <div class="card-button">-->
-        <div class="text-center">
-          <button role="button"
-                  (click)="downloadImage()"><p class="save-bet-text">Guardar aposta  </p> <i class="pi pi-image"></i
-          ></button>
+        <div class="text-center bet-image-actions">
+          <div class="bet-image-actions-row">
+            <button role="button"
+                    (click)="downloadImage()"><p class="save-bet-text">Guardar aposta  </p> <i class="pi pi-image"></i
+            ></button>
+            <button role="button" (click)="downloadImageAlternative()">
+              <p class="save-bet-text">Guardar Aposta 2</p> <i class="pi pi-share-alt"></i>
+            </button>
+          </div>
+          <div class="bet-image-actions-row">
+            <button role="button" (click)="openBetImage()">
+              <p class="save-bet-text">Abrir Aposta</p> <i class="pi pi-external-link"></i>
+            </button>
+          </div>
 
 <!--          add a button to share the image on whatsapp-->
 <!--          <button role="button"-->

@@ -37,6 +37,7 @@ import { ServiceWorkerModule } from '@angular/service-worker';
 import {ProgressSpinnerModule} from "primeng/progressspinner";
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import {NgOptimizedImage} from "@angular/common";
+import {ApostaComponent} from './components/aposta/aposta.component';
 
 
 @NgModule({
@@ -52,7 +53,8 @@ import {NgOptimizedImage} from "@angular/common";
     ProfileComponent,
     RegisterComponent,
     PasswordResetComponent,
-    PasswordResetConfirmationComponent
+    PasswordResetConfirmationComponent,
+    ApostaComponent
   ],
     imports: [
         BrowserModule,
