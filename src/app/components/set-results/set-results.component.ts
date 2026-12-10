@@ -59,7 +59,7 @@ export class SetResultsComponent {
         this.totobolaService.setResults(this.card.id!, this.resultsForm.value).subscribe({
           next: (data) => {
             // console.log(data);
-            this.messageService.add({severity:'success', summary: 'Resultados definidos com sucesso', detail: 'A ser redirecionado para a página inicial'});
+            this.messageService.add({severity:'success', summary: 'Resultados definidos com sucesso', detail: 'A ser redireccionado para a página inicial'});
 
             this.router.navigate(['/home']);
           },

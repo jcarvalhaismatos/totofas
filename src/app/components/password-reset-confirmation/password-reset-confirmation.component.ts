@@ -133,7 +133,7 @@ export class PasswordResetConfirmationComponent {
         this.errorMessage = 'A password deve ter pelo menos 4 caracteres e deve ser igual ao campo de confirmação.';
       }
       else {
-        this.errorMessage = 'Por favor preencha o formulário corretamente.';
+        this.errorMessage = 'Por favor preencha o formulário correctamente.';
       }
     }
   }

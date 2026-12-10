@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import {FormControl, FormGroup, Validators} from "@angular/forms";
+import {SwUpdate} from "@angular/service-worker";
 import {AuthService} from "../../services/auth.service";
 
 @Component({
@@ -12,8 +13,14 @@ export class ProfileComponent implements OnInit {
   profileForm: FormGroup =  new FormGroup({});
   errorMessage!: string;
   successMessage: string = '';
+  updateCheckMessage = '';
+  isCheckingForUpdates = false;
+  updateAvailable = false;
 
-  constructor(private authService: AuthService) {
+  constructor(
+    private authService: AuthService,
+    private swUpdate: SwUpdate
+  ) {
     this.profileForm = new FormGroup({
       name: new FormControl(localStorage.getItem('name'), [Validators.required, Validators.minLength(4)]),
       email: new FormControl(localStorage.getItem('email'), [Validators.required, Validators.email]),
@@ -68,13 +75,13 @@ export class ProfileComponent implements OnInit {
       this.authService.updateUser(this.profileForm.value).subscribe({
         next: (data: any) => {
           // console.log(data);
-          this.successMessage = 'Dados atualizados com sucesso.';
+          this.successMessage = 'Dados actualizados com sucesso.';
           localStorage.setItem('name', this.profileForm.get('name')!.value);
           localStorage.setItem('email', this.profileForm.get('email')!.value);
         },
         error: (error: any) => {
           console.log(error);
-          this.errorMessage = 'Não foi possível atualizar os dados.';
+          this.errorMessage = 'Não foi possível actualizar os dados.';
         }
       });
     }
@@ -90,9 +97,35 @@ export class ProfileComponent implements OnInit {
         this.errorMessage = 'O nome é obrigatório e deve ter 4 ou mais caracteres.';
       }
       else {
-        this.errorMessage = 'Por favor preencha o formulário corretamente.';
+        this.errorMessage = 'Por favor preencha o formulário correctamente.';
       }
     }
+  }
+
+  activateUpdate(): void {
+    this.swUpdate.activateUpdate().then(() => window.location.reload());
+  }
+
+  checkForUpdates(): void {
+    if (!this.swUpdate.isEnabled || this.isCheckingForUpdates) {
+      this.updateCheckMessage = 'A verificação de actualizações não está disponível neste navegador.';
+      return;
+    }
+
+    this.isCheckingForUpdates = true;
+    this.updateAvailable = false;
+    this.updateCheckMessage = '';
+
+    this.swUpdate.checkForUpdate().then(hasUpdate => {
+      this.updateAvailable = hasUpdate;
+      this.updateCheckMessage = hasUpdate
+        ? 'Está disponível uma actualização.'
+        : 'A aplicação já está actualizada.';
+    }).catch(() => {
+      this.updateCheckMessage = 'Não foi possível verificar actualizações. Tente novamente mais tarde.';
+    }).finally(() => {
+      this.isCheckingForUpdates = false;
+    });
   }
 
   ngOnInit(): void {

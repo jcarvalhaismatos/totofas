@@ -232,80 +232,16 @@ for (let i = 0; i < firstBetsCopy.length - 1; i++) {
     });
   }
 
-  downloadImage() {
-    const dateString = new Date(this.card.start_date!.toString()).toLocaleDateString();
-    const viewport = document.querySelector('meta[name=viewport]');
-    viewport!.setAttribute('content', 'width=1400, initial-scale=1');
-    // const promise = html2canvas(this.divElement!,
-    //   {scrollX: 0, scrollY: -window.scrollY, width: this.divElement!.scrollWidth,
-    //     height: this.divElement!.scrollHeight + 75, scale: 2, backgroundColor: '#ffffff', useCORS: true, allowTaint: true,
-    //     ignoreElements: (element) => {
-    //       return element.classList.contains('card-button');
-    //     },
-    //     onclone: (document, element) => {
-    //     //   add the card date at the top has a h1
-    //       const date = document.createElement('h1');
-    //       date.style.textAlign = 'center';
-    //       date.innerText = 'Aposta da semana de ' + dateString;
-    //
-    //       // add also the username
-    //       const user = document.createElement('h3');
-    //       user.style.textAlign = 'center';
-    //       user.innerText = 'por: ' + localStorage.getItem('name');
-    //       user.style.fontWeight = '380';
-    //
-    //       element.insertBefore(user, element.firstChild);
-    //       element.insertBefore(date, element.firstChild);
-    //     },
-    //
-    //   });
-    const filter = (node: HTMLElement) => {
-      const exclusionClasses = ['card-button'];
-      return !exclusionClasses.some((classname) => node.classList?.contains(classname));
+  async downloadImage() {
+    try {
+      const dataUrl = await this.createBetImage();
+      const link = document.createElement('a');
+      link.download = this.getImageFileName();
+      link.href = dataUrl;
+      link.click();
+    } catch (error) {
+      this.messageService.add({severity: 'error', summary: 'Erro ao guardar aposta', detail: 'Por favor, tente novamente.'});
     }
-
-    //clone this.divEelemnt and add the date and the username
-    const clone = this.divElement!.cloneNode(true);
-    const date = document.createElement('h1');
-    date.style.textAlign = 'center';
-    date.innerText = 'Aposta da semana de ' + dateString;
-
-    // add also the username
-    const user = document.createElement('h3');
-    user.style.textAlign = 'center';
-    user.innerText = 'por: ' + localStorage.getItem('name');
-    user.style.fontWeight = '380';
-    clone.insertBefore(user, clone.firstChild);
-    clone.insertBefore(date, clone.firstChild);
-    // create a div htmlelement and add the node
-    const wrapper = document.createElement('div');
-    wrapper.appendChild(clone);
-    // console.log(wrapper);
-    document.querySelector('body')!.appendChild(wrapper);
-
-    htmlToImage.toJpeg(wrapper , { quality: 0.95, filter: filter, backgroundColor: '#ffffff', width: wrapper.scrollWidth, height: wrapper.scrollHeight + 75})
-      .then(function (dataUrl) {
-        viewport!.setAttribute('content', 'width=device-width, initial-scale=1');
-        const link = document.createElement('a');
-        link.download = 'aposta_' + dateString.replaceAll('\/', '-') + '.jpg';
-        link.href = dataUrl;
-        link.click();
-
-        wrapper.remove();
-      });
-    // viewport!.setAttribute('content', 'width=device-width, initial-scale=1');
-
-    //remove wrapper
-
-    // promise.then((canvas) => {
-    //   setTimeout(() => {
-    //     const link = document.createElement('a');
-    //     link.href = canvas.toDataURL();
-    //     link.download = 'aposta_' + dateString.replaceAll('\/', '-') + '.png';
-    //     link.click();
-    //   }, 1200);
-    // }
-    // );
   }
 
   async downloadImageAlternative() {
@@ -349,16 +285,61 @@ for (let i = 0; i < firstBetsCopy.length - 1; i++) {
 
   private async createBetImage(): Promise<string> {
     const dateString = new Date(this.card.start_date!.toString()).toLocaleDateString();
-    const viewport = document.querySelector('meta[name=viewport]');
-    const originalViewport = viewport?.getAttribute('content');
-    viewport?.setAttribute('content', 'width=1400, initial-scale=1');
 
     const filter = (node: HTMLElement) => {
       return !node.classList?.contains('card-button');
     };
     const clone = this.divElement!.cloneNode(true) as HTMLElement;
-    clone.style.width = '1400px';
-    clone.style.maxWidth = 'none';
+    const exportWidth = 1100;
+    clone.style.setProperty('width', `${exportWidth}px`, 'important');
+    clone.style.setProperty('max-width', 'none', 'important');
+
+    const setStyle = (element: HTMLElement, property: string, value: string) => {
+      element.style.setProperty(property, value, 'important');
+    };
+    clone.querySelectorAll<HTMLElement>('form ol li .row').forEach(row => {
+      setStyle(row, 'display', 'flex');
+      setStyle(row, 'flex-wrap', 'nowrap');
+    });
+    clone.querySelectorAll<HTMLElement>('.bets, .bet-headings').forEach(element => {
+      setStyle(element, 'display', 'contents');
+    });
+    clone.querySelectorAll<HTMLElement>('.col-md-4').forEach(element => {
+      setStyle(element, 'flex', '0 0 33.3333%');
+      setStyle(element, 'width', '33.3333%');
+      setStyle(element, 'max-width', '33.3333%');
+    });
+    clone.querySelectorAll<HTMLElement>('.col-md-2').forEach(element => {
+      setStyle(element, 'flex', '0 0 16.6667%');
+      setStyle(element, 'width', '16.6667%');
+      setStyle(element, 'max-width', '16.6667%');
+    });
+
+    const super14 = clone.querySelector<HTMLElement>('.super-14');
+    if (super14) {
+      setStyle(super14, 'display', 'flex');
+      setStyle(super14, 'align-items', 'center');
+      const heading = super14.querySelector<HTMLElement>('.super-14-h');
+      if (heading) {
+        setStyle(heading, 'flex', '0 0 25%');
+        setStyle(heading, 'width', '25%');
+      }
+      const content = super14.querySelector<HTMLElement>('.super-14-content');
+      if (content) {
+        setStyle(content, 'flex', '0 0 75%');
+        setStyle(content, 'width', '75%');
+        setStyle(content, 'max-width', '75%');
+      }
+      super14.querySelectorAll<HTMLElement>('.super-14-team-1, .super-14-team-2').forEach(team => {
+        setStyle(team, 'display', 'inline');
+      });
+      const bets = super14.querySelector<HTMLElement>('.super-14-bets');
+      if (bets) {
+        setStyle(bets, 'display', 'inline-block');
+        setStyle(bets, 'width', 'auto');
+        setStyle(bets, 'margin', '0');
+      }
+    }
     const date = document.createElement('h1');
     date.style.textAlign = 'center';
     date.innerText = 'Aposta da semana de ' + dateString;
@@ -371,7 +352,10 @@ for (let i = 0; i < firstBetsCopy.length - 1; i++) {
     clone.insertBefore(date, clone.firstChild);
 
     const wrapper = document.createElement('div');
-    wrapper.style.width = '1400px';
+    wrapper.style.width = `${exportWidth}px`;
+    wrapper.style.position = 'fixed';
+    wrapper.style.left = '-10000px';
+    wrapper.style.top = '0';
     wrapper.appendChild(clone);
     document.body.appendChild(wrapper);
 
@@ -381,14 +365,12 @@ for (let i = 0; i < firstBetsCopy.length - 1; i++) {
         quality: 0.95,
         filter,
         backgroundColor: '#ffffff',
+        style: {position: 'static', left: 'auto', top: 'auto'},
         width: wrapper.scrollWidth,
         height: wrapper.scrollHeight + 75
       });
     } finally {
       wrapper.remove();
-      if (viewport && originalViewport) {
-        viewport.setAttribute('content', originalViewport);
-      }
     }
   }
 

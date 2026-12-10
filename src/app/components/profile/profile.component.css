@@ -25,6 +25,21 @@ label {
 /*  margin-right: auto;*/
 /*}*/
 
+.update-check {
+  width: 700px;
+  padding: 1.5rem 2rem;
+  background: #fff;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  box-shadow: 0 0 10px #999;
+  margin: 0 auto 2rem;
+}
+
+.update-check h2,
+.update-check-message {
+  text-align: center;
+}
+
 p {
   margin-bottom: 1rem;
 }
@@ -56,9 +71,9 @@ button {
 }
 
 @media (max-width: 576px) {
-  .profile-form {
+  .profile-form,
+  .update-check {
     width: 96vw;
-    /*padding: 1rem;*/
   }
 
   h1 {

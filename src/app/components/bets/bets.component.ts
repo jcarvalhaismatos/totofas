@@ -92,7 +92,7 @@ export class BetsComponent {
     this.confirmationService.confirm({
       // @ts-ignore
       target: event.target,
-      message: 'Tem a certeza? A ação não poderá ser revertida.',
+      message: 'Tem a certeza? A acção não poderá ser revertida.',
       icon: 'pi pi-exclamation-triangle',
       acceptLabel: 'Sim',
       rejectLabel: 'Não',
@@ -128,7 +128,7 @@ export class BetsComponent {
     this.confirmationService.confirm({
       // @ts-ignore
       target: event.target,
-      message: 'Tem a certeza? A ação não poderá ser revertida.',
+      message: 'Tem a certeza? A acção não poderá ser revertida.',
       icon: 'pi pi-exclamation-triangle',
       acceptLabel: 'Sim',
       rejectLabel: 'Não',

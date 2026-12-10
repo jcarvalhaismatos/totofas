@@ -23,3 +23,19 @@
   <div *ngIf="errorMessage" class="error-message"><strong>{{ errorMessage }}</strong></div>
   <div *ngIf="successMessage" class="success-message"><strong>{{ successMessage }}</strong></div>
 </form>
+
+<section class="update-check container" aria-labelledby="update-check-heading">
+  <h2 id="update-check-heading">Actualizações</h2>
+  <p>Verifique se existe uma nova versão da aplicação.</p>
+  <div class="text-center">
+    <button type="button" (click)="checkForUpdates()" [disabled]="isCheckingForUpdates">
+      {{ isCheckingForUpdates ? 'A verificar…' : 'Verificar actualizações' }}
+    </button>
+  </div>
+  <p *ngIf="updateCheckMessage" class="update-check-message" role="status">{{ updateCheckMessage }}</p>
+  <div *ngIf="updateAvailable" class="text-center">
+    <button type="button" (click)="activateUpdate()">
+      Recarregar para actualizar
+    </button>
+  </div>
+</section>

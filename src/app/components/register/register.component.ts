@@ -97,7 +97,7 @@ export class RegisterComponent implements OnInit {
         this.errorMessage = 'O nome deve ter 3 ou mais caracteres.';
       }
       else {
-        this.errorMessage = 'Por favor preencha o formulário corretamente.';
+        this.errorMessage = 'Por favor preencha o formulário correctamente.';
       }
     }
   }
